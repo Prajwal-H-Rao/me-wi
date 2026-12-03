@@ -74,6 +74,10 @@ Navigation: `Navbar`, `Menu`, `MenuItem`, `Tabs`, `BottomNav`, `Breadcrumbs`, `P
 Layout: `Hero`, `Divider`, `Drawer`, `Modal`, `Toast`, `Alert`, `Accordion`, `Collapse`.
 Input: `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Toggle`, `Range`, `Rating`, `Field`, `Label`, `Fieldset`, `FileInput`, `ColorInput`.
 
+## Toast
+
+`Toast` dismisses automatically after 5 seconds by default. Set `duration` in milliseconds to change the delay, or `duration={0}` to disable automatic dismissal. When provided, `onClose` is called when the toast closes.
+
 ## No banned styles
 
 This library does not use any of the following. No way to enable them.

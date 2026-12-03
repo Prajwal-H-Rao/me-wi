@@ -113,6 +113,7 @@ export default function DemoPage() {
   const [stepValue, setStepValue] = useState(0);
   const [ratingValue, setRatingValue] = useState(3);
   const [progressValue, setProgressValue] = useState(60);
+  const [rangeValue, setRangeValue] = useState(50);
   const [menuOpen, setMenuOpen] = useState(false);
   const [appTheme, setAppTheme] = useState<string>("me-wi-light");
 
@@ -376,7 +377,7 @@ export default function DemoPage() {
             <div className="flex gap-2">
               <Button onClick={() => setToastOpen(true)}>Show Toast</Button>
             </div>
-            <Toast open={toastOpen} onClose={() => setToastOpen(false)}>
+            <Toast open={toastOpen} duration={3000} onClose={() => setToastOpen(false)}>
               <Alert color="success">Operation completed successfully!</Alert>
             </Toast>
             <div className="flex gap-2 mt-2">
@@ -449,7 +450,7 @@ export default function DemoPage() {
             <h3 className="font-medium mb-4">Range & Rating</h3>
             <div className="space-y-4">
               <Field label="Range Slider">
-                <Range min={0} max={100} value={50} color="primary" />
+                <Range min={0} max={100} value={rangeValue} onChange={(event) => setRangeValue(Number(event.target.value))} color="primary" />
               </Field>
               <Field label="Rating">
                 <Rating value={ratingValue} onChange={setRatingValue} max={5} color="warning" />

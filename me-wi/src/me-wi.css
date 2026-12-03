@@ -302,8 +302,10 @@
   /* Drawer reliable. */
   .me-wi-drawer .drawer-side{visibility:visible;opacity:1;pointer-events:auto}
   .me-wi-drawer-open>.drawer-side,.me-wi-drawer.drawer-open>.drawer-side{translate:0}
+  .me-wi-drawer-open .me-wi-drawer-panel{translate:0}
   .me-wi-drawer-panel{position:relative;height:100%;overflow:auto;background:var(--color-base-100)}
   .me-wi-drawer-close{position:absolute;top:.5rem;right:.5rem;z-index:1}
+  .me-wi-toast .alert{background-color:color-mix(in srgb,var(--alert-color,var(--color-base-200)) 82%,transparent)}
   /* Drawer responsive. */
   @media (min-width: 1024px) {
     .me-wi-drawer-responsive { --drawer-width: 16rem; }
