@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
@@ -58,7 +58,7 @@ export function Drawer({
       >
         <div className="drawer-content">{children}</div>
         {open ? (
-          <div className="drawer-side" style={{ background, borderColor }}>
+          <div className="drawer-side me-wi-drawer-side" style={{ background: background ?? 'var(--color-base-100)', borderColor, visibility: 'visible', opacity: 1, translate: '0', transform: 'none', pointerEvents: 'auto', zIndex: 50 } as CSSProperties}>
             <button type="button" aria-label="Close drawer" className="drawer-overlay" onClick={onClose} />
             <div className="me-wi-drawer-panel">
               <button type="button" className="me-wi-drawer-close btn btn-sm btn-ghost" aria-label="Close drawer" onClick={onClose}>x</button>

@@ -24,3 +24,7 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* me-wi drawer + modal reliability */
+.drawer-open .drawer-side { visibility: visible !important; opacity: 1 !important; translate: 0 !important; transform: none !important; pointer-events: auto !important; }
+.modal.modal-open { pointer-events: auto !important; visibility: visible !important; opacity: 1 !important; }

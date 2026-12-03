@@ -42,7 +42,7 @@ export function Toast({
         id={id}
         data-theme={theme}
         className={cn('toast', className, `toast-${vertical}`, `toast-${horizontal}`)}
-        style={{ color: foreground, background, borderColor, '--me-wi-color': color, ...style } as CSSProperties}
+        style={{ color: foreground, background, borderColor, '--me-wi-color': color, zIndex: 9999, ...style } as CSSProperties}
         {...rest}
       >
         {onClose ? (
