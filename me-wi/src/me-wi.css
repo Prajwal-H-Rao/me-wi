@@ -1,0 +1,351 @@
+/* me-wi design system. daisyUI v5 + Tailwind v4 base.
+   No banned fonts. No indigo/violet. No gradients. No glassmorphism.
+   No hover scaling. No scroll reveals. No icon tiles. No pulsing dots. */
+
+@import "tailwindcss";
+
+/* Disable all daisyUI built-in themes. Only me-wi themes. */
+@plugin "daisyui" {
+  themes: false;
+  exclude: [
+    "aura",
+    "skeleton",
+    "radial-progress",
+  ];
+}
+
+/* Safelist runtime-generated classes. Ship full component CSS. */
+@source inline("{btn,badge,alert,checkbox,radio,toggle,range,input,select,textarea,file-input,kbd,menu,table,tabs,loading,rating,mask,step,chat-bubble,tooltip,dropdown,toast,indicator,carousel,link,card,avatar,stat,stats,progress,btm-nav,dock}-{primary,secondary,accent,tertiary,neutral,info,success,warning,error,base-100,base-200,base-300,base-content,outline,dash,ghost,soft,link,flat,solid,sm,md,lg}");
+@source inline("tabs-{border,lift,box,flat}");
+@source inline("mask-{star,star-2,heart,circle,square,diamond,squircle,triangle,triangle-2,triangle-3,triangle-4}");
+@source inline("loading-{spinner,dots,ring,ball,bars,infinity}");
+@source inline("step-{primary,secondary,accent,tertiary,neutral,info,success,warning,error}");
+@source inline("dock dock-label");
+@source inline("bg-{primary,secondary,accent,tertiary,neutral,info,success,warning,error,base-content}");
+@source inline("{sm,md,lg,xl}:{btn,badge,alert,checkbox,radio,toggle,range,input,select,textarea,kbd,menu,table,tabs,loading}-{sm,md,lg}");
+
+/* Considered custom palette. Warm neutrals + non-purple accents. */
+@plugin "daisyui/theme" {
+  name: "me-wi-light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: oklch(98.4% 0.004 85);
+  --color-base-200: oklch(95.2% 0.008 85);
+  --color-base-300: oklch(90.5% 0.012 85);
+  --color-base-content: oklch(24.5% 0.014 75);
+
+  --color-primary: oklch(58% 0.15 48);
+  --color-primary-content: oklch(98.5% 0.008 85);
+  --color-secondary: oklch(46% 0.085 200);
+  --color-secondary-content: oklch(98.5% 0.008 200);
+  --color-accent: oklch(60% 0.10 150);
+  --color-accent-content: oklch(16% 0.02 150);
+  --color-tertiary: oklch(58% 0.13 95);
+  --color-tertiary-content: oklch(20% 0.04 95);
+
+  --color-neutral: oklch(32% 0.012 75);
+  --color-neutral-content: oklch(96% 0.006 85);
+  --color-info: oklch(62% 0.11 235);
+  --color-info-content: oklch(16% 0.02 235);
+  --color-success: oklch(58% 0.12 160);
+  --color-success-content: oklch(16% 0.02 160);
+  --color-warning: oklch(76% 0.14 85);
+  --color-warning-content: oklch(20% 0.04 85);
+  --color-error: oklch(58% 0.18 28);
+  --color-error-content: oklch(98.5% 0.008 28);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "me-wi-dark";
+  color-scheme: dark;
+
+  --color-base-100: oklch(23% 0.012 75);
+  --color-base-200: oklch(28% 0.014 75);
+  --color-base-300: oklch(34% 0.016 75);
+  --color-base-content: oklch(93% 0.008 85);
+
+  --color-primary: oklch(72% 0.14 55);
+  --color-primary-content: oklch(20% 0.03 55);
+  --color-secondary: oklch(70% 0.09 200);
+  --color-secondary-content: oklch(18% 0.03 200);
+  --color-accent: oklch(72% 0.11 150);
+  --color-accent-content: oklch(18% 0.03 150);
+  --color-tertiary: oklch(80% 0.12 95);
+  --color-tertiary-content: oklch(20% 0.04 95);
+
+  --color-neutral: oklch(40% 0.012 75);
+  --color-neutral-content: oklch(95% 0.006 85);
+  --color-info: oklch(72% 0.11 235);
+  --color-info-content: oklch(18% 0.03 235);
+  --color-success: oklch(72% 0.12 160);
+  --color-success-content: oklch(18% 0.03 160);
+  --color-warning: oklch(82% 0.13 85);
+  --color-warning-content: oklch(20% 0.04 85);
+  --color-error: oklch(72% 0.16 28);
+  --color-error-content: oklch(18% 0.03 28);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "me-wi-flat";
+  color-scheme: light;
+
+  --color-base-100: oklch(99% 0.002 85);
+  --color-base-200: oklch(96% 0.004 85);
+  --color-base-300: oklch(92% 0.006 85);
+  --color-base-content: oklch(20% 0.01 75);
+
+  --color-primary: oklch(55% 0.15 48);
+  --color-primary-content: oklch(99% 0.002 85);
+  --color-secondary: oklch(45% 0.085 200);
+  --color-secondary-content: oklch(99% 0.002 200);
+  --color-accent: oklch(58% 0.10 150);
+  --color-accent-content: oklch(99% 0.002 150);
+  --color-tertiary: oklch(56% 0.13 95);
+  --color-tertiary-content: oklch(99% 0.002 95);
+
+  --color-neutral: oklch(30% 0.01 75);
+  --color-neutral-content: oklch(98% 0.002 85);
+  --color-info: oklch(60% 0.11 235);
+  --color-info-content: oklch(99% 0.002 235);
+  --color-success: oklch(56% 0.12 160);
+  --color-success-content: oklch(99% 0.002 160);
+  --color-warning: oklch(74% 0.14 85);
+  --color-warning-content: oklch(99% 0.002 85);
+  --color-error: oklch(56% 0.18 28);
+  --color-error-content: oklch(99% 0.002 28);
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* me-wi custom layer. */
+@layer me-wi {
+  :root,
+  :host,
+  [data-theme] {
+    /* Fonts. No banned families. Override with these vars. */
+    --me-wi-font-sans: "IBM Plex Sans", sans-serif;
+    --me-wi-font-display: "IBM Plex Serif", serif;
+    --me-wi-font-mono: "IBM Plex Mono", monospace;
+
+    /* Override Tailwind defaults. No banned system-ui/Roboto stack. */
+    --font-sans: var(--me-wi-font-sans);
+    --font-serif: var(--me-wi-font-display);
+    --font-mono: var(--me-wi-font-mono);
+
+    /* Real type scale. Not flat. */
+    --me-wi-text-xs: 0.75rem;
+    --me-wi-text-sm: 0.875rem;
+    --me-wi-text-base: 1rem;
+    --me-wi-text-lg: 1.125rem;
+    --me-wi-text-xl: 1.25rem;
+    --me-wi-text-2xl: 1.5rem;
+    --me-wi-text-3xl: 1.875rem;
+    --me-wi-text-4xl: 2.25rem;
+    --me-wi-leading-tight: 1.2;
+    --me-wi-leading-normal: 1.5;
+
+  }
+
+  :where(body, .me-wi-shadow-root, [data-me-wi-shadow-root]) {
+    font-family: var(--me-wi-font-sans);
+    line-height: var(--me-wi-leading-normal);
+  }
+
+  /* Shadow host. */
+  :where([data-me-wi-shadow-host]) {
+    display: inline-block;
+  }
+
+  /* Font roles. */
+  .me-wi-display,
+  .hero-title {
+    font-family: var(--me-wi-font-display);
+    font-weight: 600;
+    line-height: var(--me-wi-leading-tight);
+    letter-spacing: -0.01em;
+  }
+
+  .me-wi-mono {
+    font-family: var(--me-wi-font-mono);
+  }
+
+  /* Tertiary accent. */
+  .btn-tertiary {
+    --btn-color: var(--color-tertiary);
+    --btn-fg: var(--color-tertiary-content);
+  }
+  .badge-tertiary {
+    --badge-color: var(--color-tertiary);
+    --badge-fg: var(--color-tertiary-content);
+  }
+  .alert-tertiary {
+    background-color: var(--color-tertiary);
+    color: var(--color-tertiary-content);
+  }
+  .progress-tertiary {
+    color: var(--color-tertiary);
+  }
+  .step-tertiary+.step-tertiary:before, .steps .step-tertiary:after, .steps .step-tertiary>.step-icon { --step-bg: var(--color-tertiary); --step-fg: var(--color-tertiary-content); }
+  .link-tertiary {
+    color: var(--color-tertiary);
+  }
+  .menu-tertiary {
+    color: var(--color-tertiary);
+  }
+
+  /* Flat variant. No shadow. No lift. */
+  .btn-flat,
+  .card-flat,
+  .input-flat,
+  .select-flat,
+  .textarea-flat {
+    box-shadow: none;
+    border-width: 1px;
+  }
+
+  /* Card shadow. Off by default. No lift. */
+  .me-wi-card-shadowed { box-shadow: 0 1px 3px color-mix(in oklab, var(--color-base-content) 12%, transparent); }
+
+  /* Card sizing. */
+  .card-sm { padding: 0.5rem; }
+  .card-md { padding: 1rem; }
+  .card-lg { padding: 1.5rem; }
+
+  /* Hero. No gradient. */
+  .hero { background: var(--color-base-100); color: var(--color-base-content); }
+  .hero.hero-start .hero-content { justify-content: flex-start; }
+  .hero.hero-end .hero-content { justify-content: flex-end; }
+  .hero-title { font-size: var(--me-wi-text-4xl); }
+  .hero-subtitle { color: color-mix(in oklab, currentColor 70%, transparent); margin-top: 0.5rem; }
+  .hero-actions { margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .hero-inner { max-width: 60ch; }
+
+  /* Navbar. No blur. */
+  .me-wi-navbar-sticky { position: sticky; top: 0; z-index: 10; background: var(--color-base-100); }
+  .me-wi-navbar { border-color: var(--me-wi-border-color, var(--color-base-300)); }
+
+  /* Flat theme kills shadows. */
+  [data-theme="me-wi-flat"] .btn,
+  [data-theme="me-wi-flat"] .card,
+  [data-theme="me-wi-flat"] .input,
+  [data-theme="me-wi-flat"] .modal-box,
+  [data-theme="me-wi-flat"] .stats,
+  [data-theme="me-wi-flat"] .kbd {
+    box-shadow: none;
+  }
+  [data-theme="me-wi-flat"] { --depth: 0; --noise: 0; }
+
+  /* No hover scaling, no lift. */
+  .btn:hover { transform: none; }
+  .card:hover { transform: none; }
+
+  /* Menu active. */
+  .me-wi-menu-active > * { background: color-mix(in oklab, var(--color-base-content) 8%, transparent); }
+  .me-wi-menu-disabled { opacity: 0.5; pointer-events: none; }
+
+  /* Check label. */
+  .me-wi-check-label { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+
+  /* Tag. */
+  .me-wi-tag { display: inline-flex; align-items: center; gap: 0.25rem; }
+  .me-wi-tag-remove { margin-left: 0.25rem; cursor: pointer; opacity: 0.7; }
+  .me-wi-tag-remove:hover { opacity: 1; }
+
+  /* Field. */
+  .me-wi-field-error { color: var(--color-error); font-size: var(--me-wi-text-sm); margin-top: 0.25rem; }
+  .me-wi-field-helper { color: color-mix(in oklab, currentColor 65%, transparent); font-size: var(--me-wi-text-sm); margin-top: 0.25rem; }
+
+  /* Tabs panel. */
+  .me-wi-tab-panel { padding: 1rem 0; }
+
+  /* Mobile + desktop tab variants. */
+  .me-wi-tabs-bottom-nav { display: none; }
+  @media (max-width: 640px) {
+    .me-wi-tabs-mobile-bottom .me-wi-tabs-bar { display: none; }
+    .me-wi-tabs-mobile-bottom .me-wi-tabs-bottom-nav { display: flex; }
+    .me-wi-bottom-nav-mobile-only { display: flex; }
+    .me-wi-menu-mobile-horizontal { flex-direction: row; }
+    .me-wi-menu-mobile-vertical { flex-direction: column; }
+  }
+  @media (min-width: 641px) {
+    .me-wi-tabs-desktop-hidden .me-wi-tabs-bar { display: none; }
+    .me-wi-bottom-nav-mobile-only { display: none; }
+  }
+
+  /* Drawer responsive. */
+  @media (min-width: 1024px) {
+    .me-wi-drawer-responsive { --drawer-width: 16rem; }
+  }
+
+  /* Modal. */
+  .modal-close { position: absolute; top: 0.5rem; right: 0.5rem; }
+  .modal-title { font-size: var(--me-wi-text-lg); font-weight: 600; margin-bottom: 0.5rem; }
+
+}
+
+/* `flat` alias of `me-wi-flat`. */
+@plugin "daisyui/theme" {
+  name: "flat";
+  color-scheme: light;
+
+  --color-base-100: oklch(99% 0.002 85);
+  --color-base-200: oklch(96% 0.004 85);
+  --color-base-300: oklch(92% 0.006 85);
+  --color-base-content: oklch(20% 0.01 75);
+
+  --color-primary: oklch(55% 0.15 48);
+  --color-primary-content: oklch(99% 0.002 85);
+  --color-secondary: oklch(45% 0.085 200);
+  --color-secondary-content: oklch(99% 0.002 200);
+  --color-accent: oklch(58% 0.10 150);
+  --color-accent-content: oklch(99% 0.002 150);
+  --color-tertiary: oklch(56% 0.13 95);
+  --color-tertiary-content: oklch(99% 0.002 95);
+
+  --color-neutral: oklch(30% 0.01 75);
+  --color-neutral-content: oklch(98% 0.002 85);
+  --color-info: oklch(60% 0.11 235);
+  --color-info-content: oklch(99% 0.002 235);
+  --color-success: oklch(56% 0.12 160);
+  --color-success-content: oklch(99% 0.002 160);
+  --color-warning: oklch(74% 0.14 85);
+  --color-warning-content: oklch(99% 0.002 85);
+  --color-error: oklch(56% 0.18 28);
+  --color-error-content: oklch(99% 0.002 28);
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

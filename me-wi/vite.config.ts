@@ -1,0 +1,25 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import dts from 'vite-plugin-dts';
+import { resolve } from 'node:path';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    dts({ include: ['src'], exclude: ['src/**/*.test.*'], insertTypesEntry: true }),
+  ],
+  build: {
+    lib: {
+      entry: resolve('src/index.ts'),
+      name: 'MeWi',
+      formats: ['es', 'cjs'],
+      fileName: (format) => (format === 'es' ? 'index.js' : 'index.cjs'),
+    },
+    rollupOptions: {
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      output: { globals: { react: 'React', 'react-dom': 'ReactDOM' } },
+    },
+    cssCodeSplit: false,
+    emptyOutDir: false,
+  },
+});

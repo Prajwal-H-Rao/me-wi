@@ -1,0 +1,61 @@
+{
+  "name": "me-wi",
+  "version": "0.1.0",
+  "description": "Reusable DaisyUI + React component library. Every component ships three size variants (s, m, l), per-component theming, and color overrides, and is responsive across all devices.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Prajwal H Rao",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npm run build:css && npm run emit-css && npm run build:js",
+    "build:js": "vite build",
+    "build:css": "tailwindcss -i src/me-wi.css -o dist/style.css --minify",
+    "dev": "vite build --watch",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build",
+    "emit-css": "node scripts/emit-css-module.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "daisyui": "^5.0.0",
+    "jsdom": "^31.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vite-plugin-dts": "^4.0.0",
+    "vitest": "^5.1.2"
+  }
+}
