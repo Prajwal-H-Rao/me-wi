@@ -5,7 +5,7 @@ Reusable React component library. daisyUI v5 + Tailwind v4 base. TypeScript.
 ## Install
 
 ```bash
-npm install @prajwalrao/me-wi@2.0.0
+npm install @prajwalrao/me-wi@2.0.1
 ```
 
 ```tsx

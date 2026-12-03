@@ -1,6 +1,6 @@
 {
   "name": "@prajwalrao/me-wi",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Reusable DaisyUI + React component library. Every component ships three size variants (s, m, l), per-component theming, and color overrides, and is responsive across all devices.",
   "type": "module",
   "license": "MIT",

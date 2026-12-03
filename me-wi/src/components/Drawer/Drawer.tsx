@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { resolveStyles } from '../../lib/styles';
+
+const DRAWER_TRANSITION_DURATION = 220;
 
 export interface DrawerProps extends BaseProps {
   /** Open state. */
@@ -34,6 +37,19 @@ export function Drawer({
   responsive,
   children,
 }: DrawerProps) {
+  const [isMounted, setIsMounted] = useState(open);
+
+  useEffect(() => {
+    if (open) {
+      setIsMounted(true);
+      return;
+    }
+
+    if (!isMounted) return;
+    const timer = setTimeout(() => setIsMounted(false), DRAWER_TRANSITION_DURATION);
+    return () => clearTimeout(timer);
+  }, [open, isMounted]);
+
   const resolved = resolveStyles(
     { size, color, foreground, background, borderColor, variant: undefined, className: undefined, style },
     { classPrefix: 'drawer', colorVar: '--me-wi-color' },
@@ -55,8 +71,11 @@ export function Drawer({
         aria-hidden={!open}
       >
         <div className="drawer-content">{children}</div>
-        {open ? (
-          <div className="drawer-side me-wi-drawer-side" style={{ background: background ?? 'var(--color-base-100)', borderColor, visibility: 'visible', opacity: 1, translate: '0', transform: 'none', pointerEvents: 'auto', zIndex: 50 } as CSSProperties}>
+        {open || isMounted ? (
+          <div
+            className={cn('drawer-side', 'me-wi-drawer-side', !open && 'me-wi-drawer-side-closing')}
+            style={{ background: background ?? 'var(--color-base-100)', borderColor, zIndex: 50 } as CSSProperties}
+          >
             <button type="button" aria-label="Close drawer" className="drawer-overlay" onClick={onClose} />
             <div className="me-wi-drawer-panel">
               <button type="button" className="me-wi-drawer-close btn btn-sm btn-ghost" aria-label="Close drawer" onClick={onClose}>x</button>

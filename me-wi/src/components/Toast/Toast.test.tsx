@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Toast } from './Toast';
 
 afterEach(() => {
@@ -18,8 +18,11 @@ describe('Toast', () => {
     expect(screen.getByText('Saved')).toBeTruthy();
 
     act(() => vi.advanceTimersByTime(1));
-    expect(screen.queryByText('Saved')).toBeNull();
+    expect(screen.getByText('Saved').closest('.me-wi-toast')?.classList.contains('me-wi-toast-exiting')).toBe(true);
     expect(onClose).toHaveBeenCalledOnce();
+
+    act(() => vi.advanceTimersByTime(220));
+    expect(screen.queryByText('Saved')).toBeNull();
   });
 
   it('auto-dismisses after five seconds by default', () => {
@@ -31,6 +34,9 @@ describe('Toast', () => {
     expect(screen.getByText('Default duration')).toBeTruthy();
 
     act(() => vi.advanceTimersByTime(1));
+    expect(screen.getByText('Default duration')).toBeTruthy();
+
+    act(() => vi.advanceTimersByTime(220));
     expect(screen.queryByText('Default duration')).toBeNull();
   });
 
@@ -48,6 +54,18 @@ describe('Toast', () => {
 
     const toast = container.querySelector<HTMLDivElement>('.me-wi-toast');
     expect(toast).not.toBeNull();
-    expect(toast?.style.background).toContain('82%');
+    expect(toast?.style.background).toContain('72%');
+  });
+
+  it('fades out after the close button is pressed', () => {
+    vi.useFakeTimers();
+    const { container } = render(<Toast duration={0} onClose={vi.fn()}>Dismissible</Toast>);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    const toast = container.querySelector<HTMLDivElement>('.me-wi-toast');
+    expect(toast?.classList.contains('me-wi-toast-exiting')).toBe(true);
+    act(() => vi.advanceTimersByTime(220));
+    expect(container.querySelector('.me-wi-toast')).toBeNull();
   });
 });
