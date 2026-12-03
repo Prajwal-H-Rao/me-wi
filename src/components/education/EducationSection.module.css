@@ -1,0 +1,52 @@
+.degree {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.degree h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.degree p,
+.details {
+  color: var(--muted);
+}
+
+.degree p {
+  margin: 0.35rem 0 0;
+}
+
+.details {
+  display: grid;
+  gap: 0.35rem;
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.certifications {
+  margin-top: 1rem;
+}
+
+.certificateList {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .degree {
+    flex-direction: column;
+  }
+
+  .details {
+    text-align: left;
+  }
+}

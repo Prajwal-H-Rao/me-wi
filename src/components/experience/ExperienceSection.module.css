@@ -1,0 +1,78 @@
+.timeline {
+  border-top: 1px solid var(--line);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.55fr) minmax(0, 1.45fr);
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  padding: 2rem 0 2.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.entry h3,
+.company,
+.summary,
+.highlights,
+.technologies {
+  grid-column: 2;
+}
+
+.entry h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.company {
+  margin: 0.25rem 0 0;
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.summary {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.highlights {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 44rem;
+  margin: 1rem 0;
+  padding-left: 1.15rem;
+  line-height: 1.6;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 680px) {
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .entry h3,
+  .company,
+  .summary,
+  .highlights,
+  .technologies {
+    grid-column: 1;
+  }
+}

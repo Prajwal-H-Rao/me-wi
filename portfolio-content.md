@@ -10,8 +10,8 @@
 ## 1. Site Metadata (SEO)
 
 - `meta.title`: Prajwal H Rao | Software Engineer, Full Stack Developer
-- `meta.description`: Software Engineer in Bengaluru building production React, TypeScript and Python applications, and researching agentic LLM and reinforcement learning systems for network automation.
-- `meta.keywords`: Prajwal H Rao, Software Engineer, Full Stack Developer, React, TypeScript, Python, LLM, Reinforcement Learning, Network Automation, Bengaluru
+- `meta.description`: Software Engineer in Bengaluru building React and TypeScript interfaces, backend services, cloud tooling, and practical AI agents.
+- `meta.keywords`: Prajwal H Rao, Software Engineer, Full Stack Developer, React, TypeScript, Flutter, Node.js, Python, C++, AWS, Docker, Kubernetes, Linux, LLM integration, Agent Development, Bengaluru
 - `meta.ogTitle`: Prajwal H Rao – Software Engineer
 - `meta.ogDescription`: Full stack developer working across React, TypeScript, Python, and AI/LLM-driven network automation.
 - `meta.locale`: en_IN
@@ -55,9 +55,9 @@
 - `hero.name`: Prajwal H Rao
 - `hero.title`: Software Engineer
 - `hero.roles.items.0`: Full Stack Developer
-- `hero.roles.items.1`: AI/LLM Engineer
-- `hero.roles.items.2`: Network Automation Builder
-- `hero.tagline`: I build fast, reusable, production-grade web applications, and I'm exploring how LLMs and reinforcement learning can troubleshoot networks on their own.
+- `hero.roles.items.1`: UI and Backend Developer
+- `hero.roles.items.2`: Agent Developer
+- `hero.tagline`: I build production-ready interfaces, connect them to reliable backends, and develop practical agents with local language models.
 - `hero.location`: Based in Bengaluru, India
 - `hero.availability`: Open to new opportunities
 - `hero.cta.primary`: View my work
@@ -84,7 +84,7 @@
 - `about.heading`: Engineer by training, builder by habit
 - `about.paragraph1`: I'm a Software Engineer with a year of hands-on experience building production frontend and full-stack applications with React, TypeScript, Python, REST APIs and modern DevOps tooling. I enjoy turning designs and requirements into interfaces that are clean, responsive and easy to maintain.
 - `about.paragraph2`: At Maplelabs Solutions, I've shipped production features for a point-of-sale mortgage platform and a geospatial SaaS portal, created reusable component systems that cut repeated UI work by roughly 30%, and automated parts of the Figma-to-code workflow using AI-assisted tooling.
-- `about.paragraph3`: Outside of client work, I'm building an agentic LLM and reinforcement learning framework that learns to troubleshoot network configurations. It combines LLM reasoning, ContainerLab simulations and reward-based feedback to generate training data for fine-tuning models.
+- `about.paragraph3`: Outside client work, I'm building a Python agent framework that connects local language models to tools, runs them against a simulated environment, and records the results. The emphasis is practical model integration, useful agent behavior, and reliable development workflows.
 - `about.paragraph4`: I care about code that other people can read, components that other people can reuse, and tools that remove repetitive work. I'm always keen to learn something new, whether it's a framework, a protocol or a better way of working with AI.
 
 ### Quick facts
@@ -94,7 +94,7 @@
 - `about.facts.experience.label`: Experience
 - `about.facts.experience.value`: 1+ year in production
 - `about.facts.focus.label`: Focus
-- `about.facts.focus.value`: Full stack, AI/LLM, network automation
+- `about.facts.focus.value`: UI, backend, cloud tooling, agent development
 - `about.facts.education.label`: Education
 - `about.facts.education.value`: B.E. in Information Science and Engineering
 - `about.facts.currently.label`: Currently
@@ -104,13 +104,13 @@
 
 - `about.offer.heading`: What I bring to a team
 - `about.offer.frontend.title`: Frontend engineering
-- `about.offer.frontend.description`: Responsive, accessible React and TypeScript interfaces built from reusable, config-driven components and atomic design principles.
+- `about.offer.frontend.description`: Responsive React and TypeScript interfaces built from reusable, config-driven components, with growing Flutter experience for cross-platform UI.
 - `about.offer.fullstack.title`: Full stack development
 - `about.offer.fullstack.description`: End-to-end features using Node.js, Express, Flask and Python, backed by REST APIs and SQL or NoSQL databases.
 - `about.offer.ai.title`: AI and LLM systems
-- `about.offer.ai.description`: Agentic workflows, schema-constrained LLM outputs, and fine-tuning pipelines using SFT, RLHF and LoRA.
+- `about.offer.ai.description`: Local LLM integration, tool-using agents, structured model outputs, and Python workflows.
 - `about.offer.devops.title`: DevOps and automation
-- `about.offer.devops.description`: Containerised environments, CI/CD pipelines and infrastructure tooling with Docker, GitHub Actions, Terraform and AWS.
+- `about.offer.devops.description`: Linux-based development, containerised environments, and cloud delivery with AWS, Docker, Kubernetes, GitHub Actions and Terraform.
 
 ---
 
@@ -165,16 +165,16 @@
 
 - `projects.gem.title`: GEM Network Gym for LLM Fine-Tuning
 - `projects.gem.period`: Jul 2026 – Present
-- `projects.gem.category`: AI / LLM · Reinforcement Learning · Network Automation
-- `projects.gem.tagline`: An agentic training environment where LLMs learn to fix broken network configurations.
-- `projects.gem.description1`: Network outages often come down to subtle misconfigurations in protocols like BGP and OSPF, and diagnosing them takes experienced engineers. This project explores whether an LLM can learn to do it autonomously.
-- `projects.gem.description2`: The framework combines LLM reasoning with real network simulations in ContainerLab. The model proposes a fix, the configuration is deployed, the resulting network health is measured, and that feedback becomes training data for supervised fine-tuning and reinforcement learning.
+- `projects.gem.category`: Agent Development · Local AI · Python
+- `projects.gem.tagline`: A practical agent workflow that connects local models to tools, simulations and feedback.
+- `projects.gem.description1`: I'm building a Python framework that lets an agent interpret a task, propose a change, call tooling, and evaluate the result. A network simulation provides a contained test environment for the agent workflow.
+- `projects.gem.description2`: The work focuses on local model integration with Ollama, structured outputs, pluggable tools, and repeatable feedback for evaluating agent behavior.
 - `projects.gem.role`: Designer and developer of the full framework
-- `projects.gem.highlights.items.0`: Designed an end-to-end pipeline: Input → Parse → Generate → Deploy → Learn → Export.
-- `projects.gem.highlights.items.1`: Implemented a GEM-compatible NetworkEnv with standard reset() and step() semantics, plus pluggable Tinker RL and local SFT backends.
-- `projects.gem.highlights.items.2`: Covers BGP, OSPF and interface or link issues, with support for multi-vendor network plugins including SONiC.
-- `projects.gem.highlights.items.3`: Uses schema-constrained LLM outputs and reward-based network-health evaluation, with up to 15 improvement iterations per scenario.
-- `projects.gem.highlights.items.4`: Exports OpenRLHF-compatible rollouts, supports LoRA fine-tuning, and includes structured logging for traceability.
+- `projects.gem.highlights.items.0`: Designed a reusable loop to parse tasks, generate actions, call tools, verify results, and record feedback.
+- `projects.gem.highlights.items.1`: Built a GEM-compatible environment API with reset() and step() semantics and pluggable model backends.
+- `projects.gem.highlights.items.2`: Integrated local Ollama and HuggingFace model workflows with simulator tooling.
+- `projects.gem.highlights.items.3`: Evaluates agent actions against simulated network health in a contained environment.
+- `projects.gem.highlights.items.4`: Added structured outputs and logging to make agent runs traceable.
 - `projects.gem.tech`: Python, GEM, Ollama, ContainerLab, HuggingFace, LoRA, SFT, RLHF, OpenRLHF, Tinker
 
 ### 6.2 POS Mortgage Application
@@ -233,19 +233,19 @@
 - `skills.languages.items`: JavaScript (ES6+), TypeScript, Python, Java, C, C++, SQL
 
 - `skills.frontend.title`: Frontend
-- `skills.frontend.items`: React.js, Next.js, Redux, HTML5, CSS3, Tailwind CSS, Material UI, Responsive Design
+- `skills.frontend.items`: React.js, Next.js, Redux, HTML5, CSS3, Tailwind CSS, Material UI, Responsive Design, Flutter
 
 - `skills.backend.title`: Backend and databases
 - `skills.backend.items`: Node.js, Express.js, Flask, RESTful APIs, MySQL, MongoDB
 
-- `skills.ai.title`: AI and machine learning
-- `skills.ai.items`: LLMs, Reinforcement Learning, GEM, Ollama, HuggingFace, LoRA, SFT, RLHF, OpenRLHF, AI Agents
+- `skills.ai.title`: Agent development and local AI
+- `skills.ai.items`: Agent Development, Local LLM Integration, Ollama, HuggingFace, Tool Calling, Structured Outputs
 
-- `skills.network.title`: Network automation
-- `skills.network.items`: ContainerLab, Network Configuration, Network Topology Generation
+- `skills.network.title`: Systems and simulation
+- `skills.network.items`: Linux, ContainerLab, Network Simulation
 
 - `skills.devops.title`: DevOps and tooling
-- `skills.devops.items`: Git, GitHub, Docker, Kubernetes, Terraform, Vagrant, AWS, Nginx, GitHub Actions, Vercel, JIRA, Postman, GitHub Copilot, Codex, Linux
+- `skills.devops.items`: Docker, Kubernetes, AWS, Linux, Terraform, GitHub Actions, Git, GitHub, Vagrant, Nginx, Vercel, JIRA, Postman, GitHub Copilot, Codex
 
 - `skills.practices.title`: Computer science and practices
 - `skills.practices.items`: Data Structures and Algorithms, DBMS, Operating Systems, OOP, Agile, Scrum, Code Review, Agentic Development
