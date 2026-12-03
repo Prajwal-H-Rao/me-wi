@@ -376,11 +376,9 @@ export default function DemoPage() {
             <div className="flex gap-2">
               <Button onClick={() => setToastOpen(true)}>Show Toast</Button>
             </div>
-            {toastOpen && (
-              <Toast onClick={() => setToastOpen(false)}>
-                <Alert color="success">Operation completed successfully!</Alert>
-              </Toast>
-            )}
+            <Toast open={toastOpen} onClose={() => setToastOpen(false)}>
+              <Alert color="success">Operation completed successfully!</Alert>
+            </Toast>
             <div className="flex gap-2 mt-2">
               <Alert color="info">Info alert</Alert>
               <Alert color="warning">Warning alert</Alert>

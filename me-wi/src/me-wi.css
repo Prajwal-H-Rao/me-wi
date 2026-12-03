@@ -299,6 +299,11 @@
     .me-wi-bottom-nav-mobile-only { display: none; }
   }
 
+  /* Drawer reliable. */
+  .me-wi-drawer .drawer-side{visibility:visible;opacity:1;pointer-events:auto}
+  .me-wi-drawer-open>.drawer-side,.me-wi-drawer.drawer-open>.drawer-side{translate:0}
+  .me-wi-drawer-panel{position:relative;height:100%;overflow:auto;background:var(--color-base-100)}
+  .me-wi-drawer-close{position:absolute;top:.5rem;right:.5rem;z-index:1}
   /* Drawer responsive. */
   @media (min-width: 1024px) {
     .me-wi-drawer-responsive { --drawer-width: 16rem; }
