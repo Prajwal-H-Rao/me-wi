@@ -4,7 +4,7 @@ import styles from "./SkillTicker.module.css";
 
 export function SkillTicker({ skills }: SkillTickerProps) {
   return (
-    <section className={styles.ticker} aria-label="Technology areas">
+    <section id="technology-areas" className={styles.ticker} aria-label="Technology areas">
       <ul className="sr-only">
         {skills.map((skill) => <li key={skill}>{skill}</li>)}
       </ul>

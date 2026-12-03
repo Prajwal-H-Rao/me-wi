@@ -9,9 +9,9 @@
 
 .filters :global(.tabs > .tab.tab-active),
 .filters :global(.tabs > .tab[aria-selected="true"]) {
-  border-color: var(--ink);
-  background-color: var(--ink);
-  color: var(--page);
+  border-color: var(--signal);
+  background-color: var(--signal);
+  color: var(--color-primary-content);
 }
 
 .results {

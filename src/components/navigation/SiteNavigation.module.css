@@ -3,7 +3,19 @@
   margin-inline: 0;
   padding-inline: max(1.5rem, calc((100% - 1120px) / 2));
   border-bottom: 1px solid var(--line);
-  background: var(--page);
+  background: var(--header-background);
+}
+
+.warmHeader {
+  --header-background: var(--surface);
+  --header-foreground: var(--color-secondary);
+  --header-accent: var(--signal);
+}
+
+.greenHeader {
+  --header-background: var(--page);
+  --header-foreground: var(--signal);
+  --header-accent: var(--color-secondary);
 }
 
 .navbar :global(.navbar-start) {
@@ -30,15 +42,27 @@
 
 .navLink,
 .contactLink {
-  color: var(--muted);
+  color: var(--header-foreground);
   font-size: 0.94rem;
   text-decoration: none;
   transition: color 160ms ease;
 }
 
 .navLink:hover,
-.contactLink:hover,
-.mobileLink:hover {
+.contactLink:hover {
+  color: var(--header-accent);
+}
+
+.navLink[aria-current="location"] {
+  color: var(--header-accent);
+  text-decoration-color: var(--header-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45rem;
+}
+
+.mobileLink:hover,
+.mobileLink[aria-current="location"] {
   color: var(--signal);
 }
 

@@ -11,8 +11,14 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: "Amaranth", sans-serif;
+  font-family: "Playwrite AU SA", cursive;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Amaranth", sans-serif;
 }
 
 html .badge {
@@ -46,7 +52,7 @@ a {
 .section-eyebrow {
   margin: 0 0 0.8rem;
   color: var(--signal);
-  font-family: "Playwrite AU SA", cursive;
+  font-family: "Amaranth", sans-serif;
   font-size: 0.9rem;
   font-weight: 400;
 }
