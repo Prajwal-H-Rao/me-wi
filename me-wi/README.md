@@ -5,15 +5,19 @@ Reusable React component library. daisyUI v5 + Tailwind v4 base. TypeScript.
 ## Install
 
 ```bash
-npm install me-wi
+npm install @prajwalrao/me-wi@2.0.0
 ```
 
 ```tsx
-import { Button } from 'me-wi';
-import 'me-wi/style.css';
+import { Button } from '@prajwalrao/me-wi';
+import '@prajwalrao/me-wi/style.css';
 ```
 
-Next.js App Router: import `me-wi/style.css` in `app/layout.tsx`. Server components can render these. Interactive components need `"use client"` in your app, not in this package.
+Next.js App Router: import `@prajwalrao/me-wi/style.css` in `app/layout.tsx`. Server components can render these. Interactive components need `"use client"` in your app, not in this package.
+
+## 2.0 migration
+
+Shadow DOM rendering has been removed. Components no longer accept the `shadow` prop, and the `ShadowRoot` and `MaybeShadow` exports are no longer available. Remove those props and use standard CSS and `theme`/`data-theme` styling instead.
 
 ## Use
 
@@ -56,13 +60,81 @@ Custom daisyUI themes work. See daisyUI `@plugin "daisyui/theme"`. Override CSS 
 
 Mobile and desktop variants. `Tabs mobile="bottom" desktop="tabs"`. `BottomNav mobileOnly`. `BottomNav`. `Menu mobileOrientation`. `Navbar responsive`. `Drawer responsive`. CSS uses standard breakpoints. No animation library.
 
-## Components
+## Components and usage
 
-Actions: `Button`, `ButtonGroup`, `Join`, `Dropdown`, `Swap`, `ThemeController`, `Link`.
-Data: `Badge`, `Tag`, `Card`, `Avatar`, `AvatarGroup`, `Stat`, `Table`, `List`, `Kbd`, `Progress`, `RadialProgress`, `Loading`, `Spinner`, `Skeleton`, `Indicator`, `Tooltip`, `Carousel`, `ChatBubble`.
-Navigation: `Navbar`, `Menu`, `MenuItem`, `Tabs`, `BottomNav`, `Breadcrumbs`, `Pagination`, `Steps`, `Footer`.
-Layout: `Hero`, `Divider`, `Drawer`, `Modal`, `Toast`, `Alert`, `Accordion`, `Collapse`.
-Input: `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Toggle`, `Range`, `Rating`, `Field`, `Label`, `Fieldset`, `FileInput`, `ColorInput`.
+Import components from `@prajwalrao/me-wi` and the stylesheet from `@prajwalrao/me-wi/style.css`.
+Stateful examples assume the matching state value and setter are defined in the containing component.
+
+### Actions
+
+- **Button** — `<Button color="primary">Save</Button>`
+- **ButtonGroup** — `<ButtonGroup><Button>Back</Button><Button>Next</Button></ButtonGroup>`
+- **Join** — `<Join><Input placeholder="Search" /><Button>Go</Button></Join>`
+- **Dropdown** — `<Dropdown trigger={<Button>Open</Button>}><Menu><MenuItem>Settings</MenuItem></Menu></Dropdown>`
+- **Swap** — `<Swap on="On" off="Off" active={isOn} onChange={setIsOn} />`
+- **ThemeController** — `<ThemeController theme="me-wi-light" onChange={(theme) => console.log(theme)} />`
+- **Link** — `<Link href="/docs">Documentation</Link>`
+
+### Data display
+
+- **Badge** — `<Badge color="success">New</Badge>`
+- **Tag** — `<Tag color="primary">React</Tag>`
+- **Card** — `<Card title="Summary">Your content</Card>`
+- **Avatar** — `<Avatar alt="Jane Doe">JD</Avatar>`
+- **AvatarGroup** — `<AvatarGroup><Avatar>JD</Avatar><Avatar>AB</Avatar></AvatarGroup>`
+- **Stat** — `<Stat title="Users" value="2,543" />`
+- **Table** — `<Table columns={[{ key: 'name', header: 'Name' }]} rows={[{ name: 'Jane' }]} />`
+- **List** — `<List><li>First item</li><li>Second item</li></List>`
+- **Kbd** — `<Kbd>Ctrl</Kbd>`
+- **Progress** — `<Progress value={65} />`
+- **RadialProgress** — `<RadialProgress value={75} />`
+- **Loading** — `<Loading kind="spinner" />`
+- **Spinner** — `<Spinner color="primary" />`
+- **Skeleton** — `<Skeleton width="100px" height="20px" />`
+- **Indicator** — `<Indicator item={<Badge>New</Badge>}><Button>Inbox</Button></Indicator>`
+- **Tooltip** — `<Tooltip content="More information"><Button>Help</Button></Tooltip>`
+- **Carousel** — `<Carousel><CarouselItem>Slide one</CarouselItem></Carousel>`
+- **CarouselItem** — `<CarouselItem>Slide one</CarouselItem>` (use inside `Carousel`)
+- **ChatBubble** — `<ChatBubble side="start" author="Jane">Hello!</ChatBubble>`
+
+### Navigation
+
+- **Navbar** — `<Navbar start={<strong>Brand</strong>} />`
+- **Menu** — `<Menu><MenuItem>Home</MenuItem></Menu>`
+- **MenuItem** — `<MenuItem active>Home</MenuItem>` (use inside `Menu`)
+- **Tabs** — `<Tabs items={[{ value: 'overview', label: 'Overview', content: <p>Overview content</p> }]} value={activeTab} onChange={setActiveTab} />`
+- **BottomNav** — `<BottomNav items={[{ value: 'home', label: 'Home' }]} value={activePage} onChange={setActivePage} />`
+- **Breadcrumbs** — `<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Current', current: true }]} />`
+- **Pagination** — `<Pagination page={1} total={10} onChange={(page) => console.log(page)} />`
+- **Steps** — `<Steps items={[{ label: 'Account' }, { label: 'Review' }]} />`
+- **Footer** — `<Footer>Copyright 2026</Footer>`
+
+### Layout
+
+- **Hero** — `<Hero title="Welcome" subtitle="Build with me-wi" />`
+- **Divider** — `<Divider>or</Divider>`
+- **Drawer** — `<Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} side={<p>Drawer content</p>} />`
+- **Modal** — `<Modal open={modalOpen} onClose={() => setModalOpen(false)} title="Confirm">Are you sure?</Modal>`
+- **Toast** — `<Toast open duration={3000}>Saved</Toast>`
+- **Alert** — `<Alert color="success">Saved successfully.</Alert>`
+- **Accordion** — `<Accordion items={[{ title: 'Details', content: <p>More information</p> }]} />`
+- **Collapse** — `<Collapse title="Details">More information</Collapse>`
+
+### Inputs
+
+- **Input** — `<Input placeholder="Your name" />`
+- **Textarea** — `<Textarea placeholder="Write a message" rows={3} />`
+- **Select** — `<Select options={[{ value: 'a', label: 'Option A' }]} />`
+- **Checkbox** — `<Checkbox label="Subscribe" />`
+- **Radio** — `<Radio name="plan" value="basic" label="Basic" />`
+- **Toggle** — `<Toggle label="Enabled" />`
+- **Range** — `<Range min={0} max={100} defaultValue={50} />`
+- **Rating** — `<Rating value={3} onChange={(value) => console.log(value)} />`
+- **Field** — `<Field label="Email"><Input type="email" /></Field>`
+- **Label** — `<Label htmlFor="email">Email</Label>`
+- **Fieldset** — `<Fieldset legend="Account"><Input name="email" /></Fieldset>`
+- **FileInput** — `<FileInput />`
+- **ColorInput** — `<ColorInput />`
 
 ## Toast
 
