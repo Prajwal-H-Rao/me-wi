@@ -70,6 +70,10 @@ export interface ProjectExplorerProps {
   projects: readonly PortfolioProject[];
 }
 
+export interface ProjectExplorerFallbackProps extends ProjectExplorerProps {
+  loading?: boolean;
+}
+
 export interface SkillsSectionProps {
   groups: readonly SkillGroup[];
 }

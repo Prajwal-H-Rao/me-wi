@@ -1,27 +1,28 @@
 :root,
 [data-theme="portfolio"] {
   color-scheme: light;
-  --page: #f1f5f2;
-  --surface: #e7efeb;
-  --surface-raised: #f8faf8;
-  --ink: #1d302d;
-  --muted: #536963;
-  --signal: #2d685e;
-  --signal-soft: #d7e8e1;
-  --line: #c8d7d0;
+  --page: #f1f6ec;
+  --surface: #f9e5cf;
+  --surface-raised: #fff9ef;
+  --ink: #26382d;
+  --muted: #586d5b;
+  --signal: #ae4f2c;
+  --signal-soft: #f4c17a;
+  --portrait-backdrop: #efa25f;
+  --line: #ced8c1;
 
-  --color-primary: #2d685e;
-  --color-primary-content: #f8faf8;
-  --color-secondary: #526e66;
-  --color-secondary-content: #f8faf8;
-  --color-accent: #d7e8e1;
-  --color-accent-content: #1d302d;
-  --color-base-100: #f1f5f2;
-  --color-base-200: #e7efeb;
-  --color-base-300: #c8d7d0;
-  --color-base-content: #1d302d;
-  --color-neutral: #d6e0db;
-  --color-neutral-content: #1d302d;
+  --color-primary: #ae4f2c;
+  --color-primary-content: #fff9ef;
+  --color-secondary: #3e674a;
+  --color-secondary-content: #fff9ef;
+  --color-accent: #f4c17a;
+  --color-accent-content: #26382d;
+  --color-base-100: #f1f6ec;
+  --color-base-200: #f9e5cf;
+  --color-base-300: #ced8c1;
+  --color-base-content: #26382d;
+  --color-neutral: #e1e9d8;
+  --color-neutral-content: #26382d;
 
   --radius-box: 0.6rem;
   --radius-field: 0.4rem;

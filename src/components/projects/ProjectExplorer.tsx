@@ -57,7 +57,7 @@ export function ProjectExplorer({ projects }: ProjectExplorerProps) {
               </ul>
               <div className={styles.technologies}>
                 {project.technologies.map((technology) => (
-                  <Badge key={technology} color="secondary" variant="outline" theme="portfolio">
+                  <Badge key={technology} color="primary" variant="soft" theme="portfolio">
                     {technology}
                   </Badge>
                 ))}

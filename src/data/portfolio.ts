@@ -18,7 +18,7 @@ export const navigation: NavigationItem[] = [
 export const heroContent = {
   title: "I build software from interface to infrastructure.",
   summary:
-    "Software engineer in Bengaluru working across React and TypeScript interfaces, backend APIs, cloud tooling, and practical agent development with local language models.",
+    "Software engineer in Bengaluru working across React and TypeScript interfaces, backend APIs, cloud tooling, agent development, and AI integration.",
   location: "Bengaluru, India",
   availability: "Open to new opportunities",
 };

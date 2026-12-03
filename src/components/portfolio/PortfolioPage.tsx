@@ -4,9 +4,11 @@ import { EducationSection } from "@/components/education/EducationSection";
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { SiteNavigation } from "@/components/navigation/SiteNavigation";
-import { ProjectExplorer } from "@/components/projects/ProjectExplorer";
+import { LazyProjectExplorer } from "@/components/projects/LazyProjectExplorer";
 import { SkillTicker } from "@/components/skills/SkillTicker";
 import { SkillsSection } from "@/components/skills/SkillsSection";
+import Image from "next/image";
+import Link from "next/link";
 import {
   aboutParagraphs,
   certifications,
@@ -19,28 +21,56 @@ import {
   socials,
   tickerSkills,
 } from "@/data/portfolio";
+import { ScrollSLine } from "./ScrollSLine";
+import styles from "./ScrollSLine.module.css";
 
 export function PortfolioPage() {
   return (
-    <>
+    <div className={styles.page}>
+      <ScrollSLine />
       <SiteNavigation links={navigation} />
       <main id="main-content">
-        <HeroSection />
-        <SkillTicker skills={tickerSkills} />
-        <AboutSection paragraphs={aboutParagraphs} />
-        <ExperienceSection entries={experiences} />
-        <ProjectExplorer projects={projects} />
-        <SkillsSection groups={skillGroups} />
-        <EducationSection education={education} certifications={certifications} />
-        <ContactSection email={contact.email} phone={contact.phone} socials={socials} />
+        <div className={`${styles.sectionBand} ${styles.greenBand}`}>
+          <HeroSection />
+        </div>
+        <div className={`${styles.sectionBand} ${styles.orangeBand}`}>
+          <SkillTicker skills={tickerSkills} />
+        </div>
+        <div className={`${styles.sectionBand} ${styles.greenBand}`}>
+          <AboutSection paragraphs={aboutParagraphs} />
+        </div>
+        <div className={`${styles.sectionBand} ${styles.orangeBand}`}>
+          <ExperienceSection entries={experiences} />
+        </div>
+        <div className={`${styles.sectionBand} ${styles.greenBand}`}>
+          <LazyProjectExplorer projects={projects} />
+        </div>
+        <div className={`${styles.sectionBand} ${styles.orangeBand}`}>
+          <SkillsSection groups={skillGroups} />
+        </div>
+        <div className={`${styles.sectionBand} ${styles.greenBand}`}>
+          <EducationSection education={education} certifications={certifications} />
+        </div>
+        <div className={`${styles.sectionBand} ${styles.orangeBand}`}>
+          <ContactSection email={contact.email} phone={contact.phone} socials={socials} />
+        </div>
       </main>
       <footer className="site-footer">
         <div className="site-container">
-          <span>Prajwal H Rao</span>
+          <div className="site-footer__identity">
+            <Image
+              className="site-footer__bike-animation"
+              src="/footer-logo.gif"
+              alt=""
+              width={120}
+              height={90}
+              unoptimized
+            />
+          </div>
           <span>Built in Bengaluru</span>
-          <a href="#main-content">Back to top</a>
+          <Link href="#main-content">Back to top</Link>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

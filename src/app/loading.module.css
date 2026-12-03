@@ -1,0 +1,19 @@
+.loadingPage {
+  display: grid;
+  min-height: 70vh;
+  place-items: center;
+  background: var(--page);
+  color: var(--muted);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status :global(.loading) {
+    animation: none;
+  }
+}

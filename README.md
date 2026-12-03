@@ -3,6 +3,8 @@
 A personal portfolio built with Next.js, TypeScript, and the published
 [`@prajwalrao/me-wi`](https://www.npmjs.com/package/@prajwalrao/me-wi) component
 library. The app customizes ME-WI through its theme props and CSS variables.
+The long-form page uses a scroll-drawn S path, reduced-motion fallbacks, and a
+project explorer that lazy-loads near the viewport with ME-WI loading UI.
 
 ## Development
 

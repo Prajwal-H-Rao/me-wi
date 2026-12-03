@@ -1,16 +1,24 @@
 .navbar {
-  width: min(1120px, calc(100% - 3rem));
-  margin-inline: auto;
-  padding-inline: 0;
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: max(1.5rem, calc((100% - 1120px) / 2));
   border-bottom: 1px solid var(--line);
   background: var(--page);
 }
 
-.brand {
-  color: var(--signal);
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.07em;
+.navbar :global(.navbar-start) {
+  display: none;
+}
+
+.navbar :global(.navbar-center) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navbar :global(.navbar-end) {
+  width: auto;
+  margin-left: auto;
 }
 
 .desktopLinks,
@@ -56,7 +64,11 @@
 
 @media (max-width: 760px) {
   .navbar {
-    width: calc(100% - 2rem);
+    padding-inline: 1rem;
+  }
+
+  .navbar :global(.navbar-center) {
+    display: none;
   }
 
   .desktopLinks,

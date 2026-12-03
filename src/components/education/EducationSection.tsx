@@ -5,7 +5,7 @@ import styles from "./EducationSection.module.css";
 
 export function EducationSection({ education, certifications }: EducationSectionProps) {
   return (
-    <section className={`site-container site-section ${styles.education}`}>
+    <section id="education" className={`site-container site-section ${styles.education}`}>
       <SectionHeading eyebrow="Learning" title="Education and continued practice." />
       <div className={styles.degree}>
         <div>

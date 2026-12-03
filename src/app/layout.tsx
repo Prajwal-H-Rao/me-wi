@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-sans/700.css";
+import Link from "next/link";
 import "@prajwalrao/me-wi/style.css";
 import "./globals.css";
 import type { RootLayoutProps } from "@portfolio-types/portfolio";
@@ -27,9 +24,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" data-theme="portfolio">
       <body>
-        <a className="skip-link" href="#main-content">
+        <Link className="skip-link" href="#main-content">
           Skip to content
-        </a>
+        </Link>
         {children}
       </body>
     </html>

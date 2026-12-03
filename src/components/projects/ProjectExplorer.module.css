@@ -2,6 +2,18 @@
   margin-bottom: 2rem;
 }
 
+.filters :global(.tabs > .tab:not(.tab-active):not([aria-selected="true"])) {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.filters :global(.tabs > .tab.tab-active),
+.filters :global(.tabs > .tab[aria-selected="true"]) {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--page);
+}
+
 .results {
   display: grid;
   gap: 1.5rem;

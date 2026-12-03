@@ -1,0 +1,76 @@
+.page {
+  position: relative;
+  isolation: isolate;
+}
+
+.sectionBand {
+  position: relative;
+}
+
+.sectionBand::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  background: var(--band-color);
+}
+
+.sectionBand > * {
+  position: relative;
+  z-index: 2;
+}
+
+.greenBand {
+  --band-color: var(--page);
+}
+
+.orangeBand {
+  --band-color: var(--surface);
+}
+
+.trace {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.guide,
+.progress {
+  fill: none;
+  stroke: var(--signal);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.guide {
+  stroke-width: 7px;
+  opacity: 0.13;
+}
+
+.progress {
+  stroke-width: 2px;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.34;
+}
+
+@media (max-width: 760px) {
+  .guide {
+    opacity: 0.09;
+  }
+
+  .progress {
+    opacity: 0.22;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    stroke-dashoffset: 0;
+  }
+}

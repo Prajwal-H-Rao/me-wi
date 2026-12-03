@@ -11,8 +11,13 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: "Amaranth", sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+html .badge {
+  border-color: var(--color-secondary);
+  font-weight: 600;
 }
 
 a {
@@ -41,8 +46,9 @@ a {
 .section-eyebrow {
   margin: 0 0 0.8rem;
   color: var(--signal);
+  font-family: "Playwrite AU SA", cursive;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .section-title {
@@ -72,8 +78,20 @@ a {
 .site-footer .site-container {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
+}
+
+.site-footer__identity {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-footer__bike-animation {
+  display: block;
+  width: 5.5rem;
+  height: auto;
 }
 
 .site-footer a {
@@ -120,4 +138,5 @@ a {
   html {
     scroll-behavior: auto;
   }
+
 }

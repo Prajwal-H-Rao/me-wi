@@ -19,7 +19,7 @@ export function SkillsSection({ groups }: SkillsSectionProps) {
             <ul className={styles.badges}>
               {group.skills.map((skill) => (
                 <li key={skill}>
-                  <Badge color="secondary" variant="outline" theme="portfolio">
+                  <Badge color="secondary" variant="soft" theme="portfolio">
                     {skill}
                   </Badge>
                 </li>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Drawer, Link, Navbar } from "@prajwalrao/me-wi";
+import { Button, Drawer, Navbar } from "@prajwalrao/me-wi";
+import Link from "next/link";
 import type { SiteNavigationProps } from "@portfolio-types/portfolio";
 import styles from "./SiteNavigation.module.css";
 
@@ -9,7 +10,7 @@ export function SiteNavigation({ links }: SiteNavigationProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const desktopLinks = links.map((item) => (
-    <Link key={item.href} href={item.href} className={styles.navLink} theme="portfolio">
+    <Link key={item.href} href={item.href} className={styles.navLink}>
       {item.label}
     </Link>
   ));
@@ -19,7 +20,6 @@ export function SiteNavigation({ links }: SiteNavigationProps) {
       key={item.href}
       href={item.href}
       className={styles.mobileLink}
-      theme="portfolio"
       onClick={() => setDrawerOpen(false)}
     >
       {item.label}
@@ -33,15 +33,10 @@ export function SiteNavigation({ links }: SiteNavigationProps) {
         responsive
         sticky
         className={styles.navbar}
-        start={
-          <Link href="#home" className={styles.brand} theme="portfolio" aria-label="Prajwal H Rao, home">
-            PHR
-          </Link>
-        }
         center={<nav aria-label="Primary navigation" className={styles.desktopLinks}>{desktopLinks}</nav>}
         end={
           <div className={styles.navActions}>
-            <Link href="#contact" className={styles.contactLink} theme="portfolio">
+            <Link href="#contact" className={styles.contactLink}>
               Get in touch
             </Link>
             <Button
