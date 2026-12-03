@@ -33,7 +33,7 @@ export function ChatBubble({
   children,
   ...rest
 }: ChatBubbleProps) {
-  void size;
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div id={id} data-theme={theme} className={cn('chat', `chat-${side}`, className)} style={style as CSSProperties} {...rest}>

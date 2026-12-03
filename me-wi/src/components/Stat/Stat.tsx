@@ -1,7 +1,8 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
+import { resolveStyles } from '../../lib/styles';
 
 export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className' | 'title'>, BaseProps {
   /** Title. */
@@ -31,22 +32,20 @@ export function Stat({
   borderColor,
   theme,
   shadow,
-  variant,
   className,
   style,
   id,
   children,
   ...rest
 }: StatProps) {
-  void size;
-  void variant;
+  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'stats', colorVar: '--me-wi-color' });
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div
         id={id}
         data-theme={theme}
-        className={cn('stats', className, orientation === 'vertical' && 'stats-vertical')}
-        style={{ color: foreground, background, borderColor, '--me-wi-color': color, ...style } as CSSProperties}
+        className={cn('stats', resolved.className, className, orientation === 'vertical' && 'stats-vertical')}
+        style={resolved.style}
         {...rest}
       >
         <div className="stat">

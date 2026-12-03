@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
+import { resolveStyles } from '../../lib/styles';
 
 export interface SwapProps extends Omit<BaseProps, 'variant'> {
   /** On state. */
@@ -25,17 +26,19 @@ export function Swap({
   animation = 'none',
   size,
   color,
+  foreground,
+  background,
+  borderColor,
   theme,
   shadow,
   className,
   style,
   id,
 }: SwapProps) {
-  void size;
-  void color;
+  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'swap', colorVar: '--me-wi-color' });
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
-      <label id={id} data-theme={theme} className={cn('swap', className, animation === 'rotate' && 'swap-rotate', animation === 'flip' && 'swap-flip', active && 'swap-active')} style={style as CSSProperties}>
+      <label id={id} data-theme={theme} className={cn('swap', resolved.className, className, animation === 'rotate' && 'swap-rotate', animation === 'flip' && 'swap-flip', active && 'swap-active')} style={resolved.style}>
         <input type="checkbox" checked={active} onChange={(e) => onChange?.(e.target.checked)} aria-hidden="true" />
         <span className="swap-on">{on}</span>
         <span className="swap-off">{off}</span>

@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
+import { resolveStyles } from '../../lib/styles';
 
 export interface BreadcrumbItem {
   /** Label. */
@@ -34,10 +35,10 @@ export function Breadcrumbs({
   style,
   id,
 }: BreadcrumbsProps) {
-  void size;
+  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'breadcrumbs', colorVar: '--me-wi-color' });
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
-      <nav id={id} data-theme={theme} aria-label="Breadcrumb" className={cn('breadcrumbs', className)} style={{ color: foreground, background, borderColor, '--me-wi-color': color, ...style } as CSSProperties}>
+      <nav id={id} data-theme={theme} aria-label="Breadcrumb" className={cn('breadcrumbs', resolved.className, className)} style={resolved.style}>
         <ul>
           {items.map((item, index) => (
             <li key={index} aria-current={item.current ? 'page' : undefined}>

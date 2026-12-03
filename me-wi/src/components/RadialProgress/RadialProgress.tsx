@@ -30,7 +30,7 @@ export function RadialProgress({
   children,
   ...rest
 }: RadialProgressProps) {
-  void variant;
+
   const sizeLength = sizeToLength(size);
   const styles: CSSProperties = {
     '--value': value,

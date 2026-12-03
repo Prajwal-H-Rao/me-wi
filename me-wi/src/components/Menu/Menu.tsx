@@ -2,6 +2,7 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
+import { resolveStyles } from '../../lib/styles';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface MenuProps extends Omit<HTMLAttributes<HTMLUListElement>, 'color' | 'style' | 'className' | 'title'>, BaseProps {
@@ -65,17 +66,38 @@ export interface MenuItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'colo
 }
 
 /** Menu item. */
-export function MenuItem({ active, disabled, size, color, theme, shadow, variant, className, style, children, ...rest }: MenuItemProps) {
-  void shadow;
-  void variant;
-  void theme;
+export function MenuItem({
+  active,
+  disabled,
+  size,
+  color,
+  foreground,
+  background,
+  borderColor,
+  theme,
+  shadow,
+  variant,
+  className,
+  style,
+  id,
+  children,
+  ...rest
+}: MenuItemProps) {
+  const resolved = resolveStyles(
+    { size, color, foreground, background, borderColor, variant, className, style },
+    { classPrefix: 'menu', colorVar: '--me-wi-color' },
+  );
   return (
-    <li
-      className={cn(className, active && 'menu-active me-wi-menu-active', disabled && 'menu-disabled me-wi-menu-disabled', sizeClass('menu', size))}
-      style={{ '--me-wi-color': color, ...style } as CSSProperties}
-      {...rest}
-    >
-      {children}
-    </li>
+    <MaybeShadow shadow={shadow} theme={theme}>
+      <li
+        id={id}
+        data-theme={theme}
+        className={cn(className, active && 'menu-active me-wi-menu-active', disabled && 'menu-disabled me-wi-menu-disabled', resolved.className)}
+        style={resolved.style}
+        {...rest}
+      >
+        {children}
+      </li>
+    </MaybeShadow>
   );
 }

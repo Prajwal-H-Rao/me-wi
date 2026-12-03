@@ -30,8 +30,7 @@ export function Modal({
   borderColor,
   theme,
   shadow,
-  variant,
-  className,
+className,
   style,
   id,
   open = false,
@@ -42,7 +41,7 @@ export function Modal({
   showClose = true,
   children,
 }: ModalProps) {
-  void variant;
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div

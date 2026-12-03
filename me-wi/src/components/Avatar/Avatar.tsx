@@ -40,7 +40,7 @@ export function Avatar({
   children,
   ...rest
 }: AvatarProps) {
-  void variant;
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div

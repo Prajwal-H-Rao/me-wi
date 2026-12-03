@@ -27,8 +27,7 @@ export function Skeleton({
   circle,
   ...rest
 }: SkeletonProps) {
-  void size;
-  void color;
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div

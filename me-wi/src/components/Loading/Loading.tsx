@@ -22,7 +22,7 @@ export function Loading({
   kind = 'spinner',
   ...rest
 }: LoadingProps) {
-  void foreground;
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <span

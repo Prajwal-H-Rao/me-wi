@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
+import { resolveStyles } from '../../lib/styles';
 
 export interface DrawerProps extends BaseProps {
   /** Open state. */
@@ -27,7 +28,6 @@ export function Drawer({
   borderColor,
   theme,
   shadow,
-  variant,
   className,
   style,
   id = 'me-wi-drawer',
@@ -38,8 +38,7 @@ export function Drawer({
   responsive,
   children,
 }: DrawerProps) {
-  void color;
-  void variant;
+  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'drawer', colorVar: '--me-wi-color' });
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div
@@ -51,7 +50,7 @@ export function Drawer({
           open && 'drawer-open',
           responsive && 'me-wi-drawer-responsive',
         )}
-        style={{ color: foreground, '--me-wi-size': sizeToLength(size), ...style } as CSSProperties}
+        style={resolved.style}
       >
         <input id={id} type="checkbox" className="drawer-toggle" checked={open} readOnly aria-hidden="true" tabIndex={-1} />
         <div className="drawer-content">{children}</div>
@@ -64,9 +63,3 @@ export function Drawer({
   );
 }
 
-function sizeToLength(size: BaseProps['size']): string | undefined {
-  if (size == null) return undefined;
-  if (typeof size === 'number') return `${size}px`;
-  const map: Record<string, string> = { s: '12rem', m: '16rem', l: '20rem' };
-  return map[size] ?? size;
-}

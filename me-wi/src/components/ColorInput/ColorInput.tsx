@@ -19,7 +19,7 @@ export function ColorInput({
   id,
   ...rest
 }: ColorInputProps) {
-  void color;
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <input id={id} type="color" data-theme={theme} className={cn('color-picker', className, sizeClass('color-picker', size))} style={style} {...rest} />

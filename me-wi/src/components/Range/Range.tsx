@@ -23,9 +23,7 @@ export function Range({
   id,
   ...rest
 }: RangeProps) {
-  void foreground;
-  void borderColor;
-  void variant;
+
   const resolved = resolveStyles({ size, color, className, style }, { classPrefix: 'range', colorVar: '--range-color' });
 
   return (

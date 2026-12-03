@@ -1,7 +1,8 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
+import { resolveStyles } from '../../lib/styles';
 
 export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement>, 'color' | 'style' | 'className'>, BaseProps {
   children?: ReactNode;
@@ -23,11 +24,11 @@ export function List({
   children,
   ...rest
 }: ListProps) {
-  void size;
-  void variant;
+  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant, className, style }, { classPrefix: 'list', colorVar: '--me-wi-color' });
+  // className consumed by resolveStyles
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
-      <ul id={id} data-theme={theme} className={cn('list', className)} style={{ color: foreground, background, borderColor, '--me-wi-color': color, ...style } as CSSProperties} {...rest}>
+      <ul id={id} data-theme={theme} className={cn('list', resolved.className, className)} style={resolved.style} {...rest}>
         {children}
       </ul>
     </MaybeShadow>

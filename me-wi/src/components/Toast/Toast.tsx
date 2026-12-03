@@ -29,8 +29,7 @@ export function Toast({
   children,
   ...rest
 }: ToastProps) {
-  void size;
-  void variant;
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div

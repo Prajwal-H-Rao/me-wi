@@ -1,7 +1,8 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
+import { resolveStyles } from '../../lib/styles';
 
 export interface FooterProps extends Omit<HTMLAttributes<HTMLElement>, 'color' | 'style' | 'className'>, BaseProps {
   children?: ReactNode;
@@ -18,7 +19,6 @@ export function Footer({
   borderColor,
   theme,
   shadow,
-  variant,
   className,
   style,
   id,
@@ -26,23 +26,14 @@ export function Footer({
   children,
   ...rest
 }: FooterProps) {
-  void size;
-  void variant;
+  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'footer', colorVar: '--me-wi-color' });
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <footer
         id={id}
         data-theme={theme}
-        className={cn('footer', 'me-wi-footer', className, center && 'footer-center')}
-        style={
-          {
-            color: foreground,
-            background,
-            borderColor,
-            '--me-wi-color': color,
-            ...style,
-          } as CSSProperties
-        }
+        className={cn('footer', 'me-wi-footer', resolved.className, className, center && 'footer-center')}
+        style={resolved.style}
         {...rest}
       >
         {children}

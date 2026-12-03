@@ -24,10 +24,7 @@ export function Label({
   children,
   ...rest
 }: LabelProps) {
-  void size;
-  void variant;
-  void background;
-  void borderColor;
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <label id={id} data-theme={theme} className={cn('label', className)} style={{ color: foreground ?? tokenToVar(color), ...style }} {...rest}>

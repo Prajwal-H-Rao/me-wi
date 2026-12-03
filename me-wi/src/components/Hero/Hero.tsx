@@ -38,9 +38,7 @@ export function Hero({
   children,
   ...rest
 }: HeroProps) {
-  void size;
   void color;
-  void foreground;
   void borderColor;
   void variant;
   const backgroundStyle = background ?? heroBackground;

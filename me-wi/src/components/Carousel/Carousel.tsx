@@ -1,7 +1,8 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
+import { resolveStyles } from '../../lib/styles';
 
 export interface CarouselProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
   children?: ReactNode;
@@ -17,6 +18,9 @@ export function Carousel({
   vertical,
   size,
   color,
+  foreground,
+  background,
+  borderColor,
   theme,
   shadow,
   className,
@@ -25,11 +29,10 @@ export function Carousel({
   children,
   ...rest
 }: CarouselProps) {
-  void size;
-  void color;
+  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'carousel', colorVar: '--me-wi-color' });
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
-      <div id={id} data-theme={theme} className={cn('carousel', className, `carousel-${snap}`, vertical && 'carousel-vertical')} style={style as CSSProperties} {...rest}>
+      <div id={id} data-theme={theme} className={cn('carousel', resolved.className, className, `carousel-${snap}`, vertical && 'carousel-vertical')} style={resolved.style} {...rest}>
         {children}
       </div>
     </MaybeShadow>

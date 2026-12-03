@@ -28,9 +28,7 @@ export function Progress({
   id,
   ...rest
 }: ProgressProps) {
-  void foreground;
-  void borderColor;
-  void variant;
+
   const resolved = resolveStyles(
     { size, color, background, className, style },
     { classPrefix: 'progress', colorVar: '--progress-color', sizePrefix: 'progress' },

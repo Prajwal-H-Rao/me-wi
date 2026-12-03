@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
+import { resolveStyles } from '../../lib/styles';
 
 export interface DropdownProps extends Omit<BaseProps, 'variant'> {
   /** Trigger. */
@@ -37,16 +38,15 @@ export function Dropdown({
   style,
   id,
 }: DropdownProps) {
-  void size;
-  void color;
+  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'dropdown', colorVar: '--me-wi-color' });
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <details
         id={id}
         data-theme={theme}
-        className={cn('dropdown', className, `dropdown-${position}`, align && `dropdown-${align}`, hover && 'dropdown-hover', open && 'dropdown-open')}
+        className={cn('dropdown', resolved.className, className, `dropdown-${position}`, align && `dropdown-${align}`, hover && 'dropdown-hover', open && 'dropdown-open')}
         open={open}
-        style={{ color: foreground, borderColor, '--me-wi-color': color, ...style } as CSSProperties}
+        style={resolved.style}
       >
         <summary className="dropdown-trigger" style={{ listStyle: 'none' }}>{trigger}</summary>
         <div className="dropdown-content" style={{ background }}>{children}</div>
