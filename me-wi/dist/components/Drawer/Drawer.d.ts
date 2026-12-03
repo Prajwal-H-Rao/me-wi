@@ -15,4 +15,4 @@ export interface DrawerProps extends BaseProps {
     id?: string;
 }
 /** Drawer. Controlled. No blur. */
-export declare function Drawer({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, open, onClose, side, sidePosition, responsive, children, }: DrawerProps): import("react").JSX.Element;
+export declare function Drawer({ size, color, foreground, background, borderColor, theme, shadow, className, style, id, open, onClose, side, sidePosition, responsive, children, }: DrawerProps): import("react").JSX.Element;

@@ -16,4 +16,4 @@ export interface ModalProps extends BaseProps {
     children?: ReactNode;
 }
 /** Modal. Controlled. No blur. */
-export declare function Modal({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, open, onClose, title, actions, hideBackdrop, showClose, children, }: ModalProps): import("react").JSX.Element;
+export declare function Modal({ size, color, foreground, background, borderColor, theme, shadow, className, style, id, open, onClose, title, actions, hideBackdrop, showClose, children, }: ModalProps): import("react").JSX.Element;

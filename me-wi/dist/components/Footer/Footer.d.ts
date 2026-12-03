@@ -6,4 +6,4 @@ export interface FooterProps extends Omit<HTMLAttributes<HTMLElement>, 'color' |
     center?: boolean;
 }
 /** Footer. */
-export declare function Footer({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, center, children, ...rest }: FooterProps): import("react").JSX.Element;
+export declare function Footer({ size, color, foreground, background, borderColor, theme, shadow, className, style, id, center, children, ...rest }: FooterProps): import("react").JSX.Element;

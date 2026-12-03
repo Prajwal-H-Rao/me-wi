@@ -14,4 +14,4 @@ export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' 
     children?: ReactNode;
 }
 /** Stat. */
-export declare function Stat({ title, value, description, figure, orientation, size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, children, ...rest }: StatProps): import("react").JSX.Element;
+export declare function Stat({ title, value, description, figure, orientation, size, color, foreground, background, borderColor, theme, shadow, className, style, id, children, ...rest }: StatProps): import("react").JSX.Element;

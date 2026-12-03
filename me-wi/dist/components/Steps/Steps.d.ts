@@ -17,4 +17,4 @@ export interface StepsProps extends Omit<BaseProps, 'variant'> {
     orientation?: 'horizontal' | 'vertical';
 }
 /** Steps. Progress. */
-export declare function Steps({ items, orientation, size, color, foreground, background, borderColor, theme, shadow, className, style, id, }: StepsProps): import("react").JSX.Element;
+export declare function Steps({ items, orientation, color, foreground, background, borderColor, theme, shadow, className, style, id, }: StepsProps): import("react").JSX.Element;

@@ -18,4 +18,4 @@ export interface MenuItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'colo
     disabled?: boolean;
 }
 /** Menu item. */
-export declare function MenuItem({ active, disabled, size, color, theme, shadow, variant, className, style, children, ...rest }: MenuItemProps): import("react").JSX.Element;
+export declare function MenuItem({ active, disabled, size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, children, ...rest }: MenuItemProps): import("react").JSX.Element;
