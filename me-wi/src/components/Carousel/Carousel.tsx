@@ -4,6 +4,15 @@ import { cn } from '../../lib/cn';
 import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
+export interface CarouselItemProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode;
+}
+
+/** Carousel item. scroll-snap. */
+export function CarouselItem({ className, children, ...rest }: CarouselItemProps) {
+  return <div className={cn('carousel-item', className)} {...rest}>{children}</div>;
+}
+
 export interface CarouselProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
   children?: ReactNode;
   /** Snap. */

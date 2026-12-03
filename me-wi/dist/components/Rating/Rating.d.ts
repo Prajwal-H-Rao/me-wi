@@ -1,6 +1,7 @@
 import { BaseProps } from '../../types';
+export type RatingMask = 'star' | 'star-2' | 'heart' | 'circle' | 'square' | 'diamond';
 export interface RatingProps extends Omit<BaseProps, 'variant'> {
-    /** Value. */
+    /** Value. 0 means empty. */
     value?: number;
     /** Max stars. */
     max?: number;
@@ -9,9 +10,11 @@ export interface RatingProps extends Omit<BaseProps, 'variant'> {
     /** Half steps. */
     half?: boolean;
     /** Mask shape. */
-    mask?: 'star' | 'star-2' | 'heart' | 'circle' | 'square' | 'diamond';
-    /** Read only. */
+    mask?: RatingMask;
+    /** Read only. No changes. */
     readOnly?: boolean;
+    /** Allow clearing back to 0. */
+    clearable?: boolean;
 }
-/** Rating. */
-export declare function Rating({ value, max, onChange, half, mask, readOnly, size, color, theme, shadow, className, id, }: RatingProps): import("react").JSX.Element;
+/** Rating. Accessible radio group. Refined masks. */
+export declare function Rating({ value, max, onChange, half, mask, readOnly, clearable, size, color, foreground, background, borderColor, theme, shadow, className, style, id, }: RatingProps): import("react").JSX.Element;

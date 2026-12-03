@@ -3,7 +3,7 @@ import { BaseProps } from '../../types';
 export interface DrawerProps extends BaseProps {
     /** Open state. */
     open?: boolean;
-    /** Called when overlay is clicked. */
+    /** Called when overlay or close button is used. */
     onClose?: () => void;
     /** Side content. */
     side?: ReactNode;
@@ -12,7 +12,6 @@ export interface DrawerProps extends BaseProps {
     /** Responsive. Keep open on large screens. */
     responsive?: boolean;
     children?: ReactNode;
-    id?: string;
 }
-/** Drawer. Controlled. No blur. */
-export declare function Drawer({ size, color, foreground, background, borderColor, theme, shadow, className, style, id, open, onClose, side, sidePosition, responsive, children, }: DrawerProps): import("react").JSX.Element;
+/** Drawer. Controlled. No blur. Reliable close. */
+export declare function Drawer({ size, color, foreground, background, borderColor, theme, shadow, className, style, open, onClose, side, sidePosition, responsive, children, }: DrawerProps): import("react").JSX.Element;

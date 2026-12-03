@@ -9,6 +9,10 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color'
   vertical?: 'top' | 'middle' | 'bottom';
   /** Horizontal position. */
   horizontal?: 'start' | 'center' | 'end';
+  /** Open state. When false, renders nothing. */
+  open?: boolean;
+  /** Called when close is requested. */
+  onClose?: () => void;
 }
 
 /** Toast container. Put `Alert` inside. */
@@ -26,10 +30,12 @@ export function Toast({
   id,
   vertical = 'bottom',
   horizontal = 'end',
+  open = true,
+  onClose,
   children,
   ...rest
 }: ToastProps) {
-
+  if (!open) return null;
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div
@@ -39,6 +45,9 @@ export function Toast({
         style={{ color: foreground, background, borderColor, '--me-wi-color': color, ...style } as CSSProperties}
         {...rest}
       >
+        {onClose ? (
+          <button type="button" aria-label="Close" className="me-wi-toast-close" onClick={onClose} style={{ position: 'absolute', top: '0.25rem', right: '0.25rem', background: 'none', border: 'none', cursor: 'pointer', lineHeight: 1 }}>x</button>
+        ) : null}
         {children}
       </div>
     </MaybeShadow>

@@ -63,8 +63,8 @@ export { Indicator } from './components/Indicator';
 export type { IndicatorProps } from './components/Indicator';
 export { Tooltip } from './components/Tooltip';
 export type { TooltipProps } from './components/Tooltip';
-export { Carousel } from './components/Carousel';
-export type { CarouselProps } from './components/Carousel';
+export { Carousel, CarouselItem } from './components/Carousel';
+export type { CarouselProps, CarouselItemProps } from './components/Carousel';
 export { ChatBubble } from './components/ChatBubble';
 export type { ChatBubbleProps } from './components/ChatBubble';
 

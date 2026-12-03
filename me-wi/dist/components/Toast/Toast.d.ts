@@ -6,6 +6,10 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color'
     vertical?: 'top' | 'middle' | 'bottom';
     /** Horizontal position. */
     horizontal?: 'start' | 'center' | 'end';
+    /** Open state. When false, renders nothing. */
+    open?: boolean;
+    /** Called when close is requested. */
+    onClose?: () => void;
 }
 /** Toast container. Put `Alert` inside. */
-export declare function Toast({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, vertical, horizontal, children, ...rest }: ToastProps): import("react").JSX.Element;
+export declare function Toast({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, vertical, horizontal, open, onClose, children, ...rest }: ToastProps): import("react").JSX.Element | null;

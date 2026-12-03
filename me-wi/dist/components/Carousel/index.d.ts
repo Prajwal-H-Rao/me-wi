@@ -1,2 +1,2 @@
-export { Carousel } from './Carousel';
-export type { CarouselProps } from './Carousel';
+export { Carousel, CarouselItem } from './Carousel';
+export type { CarouselProps, CarouselItemProps } from './Carousel';

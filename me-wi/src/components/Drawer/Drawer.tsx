@@ -7,7 +7,7 @@ import { resolveStyles } from '../../lib/styles';
 export interface DrawerProps extends BaseProps {
   /** Open state. */
   open?: boolean;
-  /** Called when overlay is clicked. */
+  /** Called when overlay or close button is used. */
   onClose?: () => void;
   /** Side content. */
   side?: ReactNode;
@@ -16,10 +16,9 @@ export interface DrawerProps extends BaseProps {
   /** Responsive. Keep open on large screens. */
   responsive?: boolean;
   children?: ReactNode;
-  id?: string;
 }
 
-/** Drawer. Controlled. No blur. */
+/** Drawer. Controlled. No blur. Reliable close. */
 export function Drawer({
   size,
   color,
@@ -30,7 +29,6 @@ export function Drawer({
   shadow,
   className,
   style,
-  id = 'me-wi-drawer',
   open = false,
   onClose,
   side,
@@ -38,28 +36,37 @@ export function Drawer({
   responsive,
   children,
 }: DrawerProps) {
-  const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'drawer', colorVar: '--me-wi-color' });
+  const resolved = resolveStyles(
+    { size, color, foreground, background, borderColor, variant: undefined, className: undefined, style },
+    { classPrefix: 'drawer', colorVar: '--me-wi-color' },
+  );
+
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
       <div
         data-theme={theme}
         className={cn(
           'drawer',
+          'me-wi-drawer',
           className,
           sidePosition === 'right' && 'drawer-end',
-          open && 'drawer-open',
+          open && 'drawer-open me-wi-drawer-open',
           responsive && 'me-wi-drawer-responsive',
         )}
         style={resolved.style}
+        aria-hidden={!open}
       >
-        <input id={id} type="checkbox" className="drawer-toggle" checked={open} readOnly aria-hidden="true" tabIndex={-1} />
         <div className="drawer-content">{children}</div>
-        <div className="drawer-side" style={{ background, borderColor }}>
-          <label htmlFor={id} aria-label="Close drawer" className="drawer-overlay" onClick={onClose} />
-          {side}
-        </div>
+        {open ? (
+          <div className="drawer-side" style={{ background, borderColor }}>
+            <button type="button" aria-label="Close drawer" className="drawer-overlay" onClick={onClose} />
+            <div className="me-wi-drawer-panel">
+              <button type="button" className="me-wi-drawer-close btn btn-sm btn-ghost" aria-label="Close drawer" onClick={onClose}>x</button>
+              {side}
+            </div>
+          </div>
+        ) : null}
       </div>
     </MaybeShadow>
   );
 }
-

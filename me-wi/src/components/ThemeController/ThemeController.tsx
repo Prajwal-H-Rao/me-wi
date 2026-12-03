@@ -1,3 +1,4 @@
+import type { ChangeEvent } from 'react';
 import type { BaseProps, ThemeName } from '../../types';
 import { Toggle } from '../Toggle';
 
@@ -48,7 +49,7 @@ export function ThemeController({
       style={style}
       label={label}
       checked={active}
-      onChange={(checked) => onChange?.(checked ? onTheme : offTheme)}
+      onChange={(e: ChangeEvent<HTMLInputElement>) => onChange?.(e.target.checked ? onTheme : offTheme)}
       aria-label={label ?? 'Toggle theme'}
     />
   );

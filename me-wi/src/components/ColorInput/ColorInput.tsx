@@ -22,7 +22,7 @@ export function ColorInput({
 
   return (
     <MaybeShadow shadow={shadow} theme={theme}>
-      <input id={id} type="color" data-theme={theme} className={cn('color-picker', className, sizeClass('color-picker', size))} style={style} {...rest} />
+      <input id={id} type="color" data-theme={theme} className={cn('input me-wi-color-input', className, sizeClass('input', size))} style={style} {...rest} />
     </MaybeShadow>
   );
 }
