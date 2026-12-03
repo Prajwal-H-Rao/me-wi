@@ -11,5 +11,5 @@ export interface ThemeControllerProps extends Omit<BaseProps, 'theme'> {
     /** Label. */
     label?: string;
 }
-/** Theme controller. Toggle between two themes. Shadow-DOM safe. */
-export declare function ThemeController({ theme, offTheme, onTheme, onChange, label, size, color, foreground, background, borderColor, shadow, variant, className, style, id, }: ThemeControllerProps): import("react").JSX.Element;
+/** Theme controller. Toggle between two themes. */
+export declare function ThemeController({ theme, offTheme, onTheme, onChange, label, size, color, foreground, background, borderColor, variant, className, style, id, }: ThemeControllerProps): import("react").JSX.Element;

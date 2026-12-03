@@ -48,7 +48,6 @@ describe('Toast', () => {
 
     const toast = container.querySelector<HTMLDivElement>('.me-wi-toast');
     expect(toast).not.toBeNull();
-    expect(toast?.style.backdropFilter).toBe('blur(10px)');
     expect(toast?.style.background).toContain('82%');
   });
 });

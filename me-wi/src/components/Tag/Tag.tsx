@@ -2,7 +2,6 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color' | 'style' | 'className'>, BaseProps {
   children?: ReactNode;
@@ -18,7 +17,6 @@ export function Tag({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -28,7 +26,7 @@ export function Tag({
   ...rest
 }: TagProps) {
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <span
         id={id}
         data-theme={theme}
@@ -43,6 +41,6 @@ export function Tag({
           </button>
         ) : null}
       </span>
-    </MaybeShadow>
+    </>
   );
 }

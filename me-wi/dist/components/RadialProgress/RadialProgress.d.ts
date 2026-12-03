@@ -9,4 +9,4 @@ export interface RadialProgressProps extends Omit<HTMLAttributes<HTMLDivElement>
     thickness?: string;
 }
 /** Radial progress. */
-export declare function RadialProgress({ value, size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, thickness, children, ...rest }: RadialProgressProps): import("react").JSX.Element;
+export declare function RadialProgress({ value, size, color, foreground, background, borderColor, theme, variant, className, style, id, thickness, children, ...rest }: RadialProgressProps): import("react").JSX.Element;

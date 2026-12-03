@@ -22,4 +22,4 @@ export interface BottomNavProps extends Omit<BaseProps, 'variant'> {
     size?: Size;
 }
 /** Bottom navigation. Mobile tabs. */
-export declare function BottomNav({ items, value, onChange, size, color, foreground, background, borderColor, theme, shadow, className, style, id, mobileOnly, }: BottomNavProps): import("react").JSX.Element;
+export declare function BottomNav({ items, value, onChange, size, color, foreground, background, borderColor, theme, className, style, id, mobileOnly, }: BottomNavProps): import("react").JSX.Element;

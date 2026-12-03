@@ -1,7 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
 export interface FooterProps extends Omit<HTMLAttributes<HTMLElement>, 'color' | 'style' | 'className'>, BaseProps {
@@ -18,7 +17,6 @@ export function Footer({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -28,7 +26,7 @@ export function Footer({
 }: FooterProps) {
   const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'footer', colorVar: '--me-wi-color' });
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <footer
         id={id}
         data-theme={theme}
@@ -38,6 +36,6 @@ export function Footer({
       >
         {children}
       </footer>
-    </MaybeShadow>
+    </>
   );
 }

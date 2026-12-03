@@ -4,4 +4,4 @@ export interface ToggleProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
     label?: string;
 }
 /** Toggle. */
-export declare function Toggle({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, label, ...rest }: ToggleProps): import("react").JSX.Element;
+export declare function Toggle({ size, color, foreground, background, borderColor, theme, variant, className, style, id, label, ...rest }: ToggleProps): import("react").JSX.Element;

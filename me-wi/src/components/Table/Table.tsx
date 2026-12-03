@@ -2,7 +2,6 @@ import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { BaseProps, Size } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface TableColumn<T> {
   /** Header. */
@@ -52,7 +51,6 @@ export function Table<T>({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -70,7 +68,7 @@ export function Table<T>({
   }
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div data-theme={theme} className={cn('overflow-x-auto', className)} style={{ color: foreground, background, borderColor, '--me-wi-color': color, ...style } as CSSProperties}>
         <table id={id} className={cn('table', sizeClass('table', size), zebra && 'table-zebra', pinHeader && 'table-pin-rows')}>
           {caption ? <caption>{caption}</caption> : null}
@@ -99,6 +97,6 @@ export function Table<T>({
           </div>
         ) : null}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

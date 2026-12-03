@@ -5,4 +5,4 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
     label?: string;
 }
 /** Checkbox. */
-export declare function Checkbox({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, label, ...rest }: CheckboxProps): import("react").JSX.Element;
+export declare function Checkbox({ size, color, foreground, background, borderColor, theme, variant, className, style, id, label, ...rest }: CheckboxProps): import("react").JSX.Element;

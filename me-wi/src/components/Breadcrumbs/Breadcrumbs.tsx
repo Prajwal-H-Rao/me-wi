@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
 export interface BreadcrumbItem {
@@ -30,14 +29,13 @@ export function Breadcrumbs({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
 }: BreadcrumbsProps) {
   const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'breadcrumbs', colorVar: '--me-wi-color' });
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <nav id={id} data-theme={theme} aria-label="Breadcrumb" className={cn('breadcrumbs', resolved.className, className)} style={resolved.style}>
         <ul>
           {items.map((item, index) => (
@@ -48,6 +46,6 @@ export function Breadcrumbs({
           ))}
         </ul>
       </nav>
-    </MaybeShadow>
+    </>
   );
 }

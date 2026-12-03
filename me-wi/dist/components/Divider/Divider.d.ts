@@ -8,4 +8,4 @@ export interface DividerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'colo
     placement?: 'start' | 'end';
 }
 /** Divider. */
-export declare function Divider({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, orientation, placement, children, ...rest }: DividerProps): import("react").JSX.Element;
+export declare function Divider({ size, color, foreground, background, borderColor, theme, variant, className, style, id, orientation, placement, children, ...rest }: DividerProps): import("react").JSX.Element;

@@ -9,4 +9,4 @@ export interface SkeletonProps extends Omit<HTMLAttributes<HTMLDivElement>, 'col
     circle?: boolean;
 }
 /** Skeleton. */
-export declare function Skeleton({ size, color, background, theme, shadow, className, style, id, width, height, circle, ...rest }: SkeletonProps): import("react").JSX.Element;
+export declare function Skeleton({ size, color, background, theme, className, style, id, width, height, circle, ...rest }: SkeletonProps): import("react").JSX.Element;

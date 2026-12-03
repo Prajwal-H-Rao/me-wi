@@ -2,7 +2,6 @@ import type { InputHTMLAttributes } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { resolveStyles } from '../../lib/styles';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'color' | 'size' | 'style' | 'className' | 'type'>,
@@ -19,7 +18,6 @@ export function Checkbox({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -33,13 +31,13 @@ export function Checkbox({
   );
 
   const input = <input id={id} type="checkbox" data-theme={theme} className={cn('checkbox', resolved.className)} style={resolved.style} {...rest} />;
-  if (!label) return <MaybeShadow shadow={shadow} theme={theme}>{input}</MaybeShadow>;
+  if (!label) return <>{input}</>;
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <label className="me-wi-check-label">
         {input}
         {label}
       </label>
-    </MaybeShadow>
+    </>
   );
 }

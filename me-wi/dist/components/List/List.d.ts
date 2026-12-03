@@ -4,4 +4,4 @@ export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement>, 'color
     children?: ReactNode;
 }
 /** List. */
-export declare function List({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, children, ...rest }: ListProps): import("react").JSX.Element;
+export declare function List({ size, color, foreground, background, borderColor, theme, variant, className, style, id, children, ...rest }: ListProps): import("react").JSX.Element;

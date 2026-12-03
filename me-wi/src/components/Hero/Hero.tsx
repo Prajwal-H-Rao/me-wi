@@ -1,7 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface HeroProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className' | 'title'>, BaseProps {
   children?: ReactNode;
@@ -25,7 +24,6 @@ export function Hero({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -44,7 +42,7 @@ export function Hero({
   const backgroundStyle = background ?? heroBackground;
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -68,7 +66,7 @@ export function Hero({
           </div>
         </div>
       </div>
-    </MaybeShadow>
+    </>
   );
 }
 

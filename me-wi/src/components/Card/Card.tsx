@@ -2,7 +2,6 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { resolveStyles } from '../../lib/styles';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className' | 'title'>, BaseProps {
   children?: ReactNode;
@@ -26,7 +25,6 @@ export function Card({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -45,7 +43,7 @@ export function Card({
   );
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -61,6 +59,6 @@ export function Card({
           {actions ? <div className="card-actions">{actions}</div> : null}
         </div>
       </div>
-    </MaybeShadow>
+    </>
   );
 }

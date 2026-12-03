@@ -1,7 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className' | 'content'>, BaseProps {
   /** Tooltip text. */
@@ -21,7 +20,6 @@ export function Tooltip({
   size,
   color = 'neutral',
   theme,
-  shadow,
   className,
   style,
   id,
@@ -30,7 +28,7 @@ export function Tooltip({
 }: TooltipProps) {
   void size;
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -42,6 +40,6 @@ export function Tooltip({
         {typeof content === 'string' ? null : <span className="tooltip-content">{content}</span>}
         {children}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

@@ -8,4 +8,4 @@ export interface IndicatorProps extends Omit<HTMLAttributes<HTMLDivElement>, 'co
     children?: ReactNode;
 }
 /** Indicator. No pulsing dot. */
-export declare function Indicator({ item, position, size, color, theme, shadow, className, style, id, children, ...rest }: IndicatorProps): import("react").JSX.Element;
+export declare function Indicator({ item, position, size, color, theme, className, style, id, children, ...rest }: IndicatorProps): import("react").JSX.Element;

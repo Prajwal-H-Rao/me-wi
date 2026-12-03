@@ -1,6 +1,5 @@
 import type { BaseProps } from '../../types';
 import { Button } from '../Button';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface PaginationProps extends Omit<BaseProps, 'variant'> {
   /** Current page (1-based). */
@@ -22,14 +21,13 @@ export function Pagination({
   size = 's',
   color,
   theme,
-  shadow,
   className,
   id,
 }: PaginationProps) {
   const pages = pageNumbers(page, total, siblings);
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <nav id={id} data-theme={theme} aria-label="Pagination" className={className}>
         <div className="join">
           <Button size={size} color={color} variant="outline" disabled={page <= 1} onClick={() => onChange?.(page - 1)} aria-label="Previous">
@@ -58,7 +56,7 @@ export function Pagination({
           </Button>
         </div>
       </nav>
-    </MaybeShadow>
+    </>
   );
 }
 

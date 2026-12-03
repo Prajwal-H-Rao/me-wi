@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { Button } from '../Button';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { tokenToVar } from '../../lib/cssColor';
 
 export interface ModalProps extends BaseProps {
@@ -29,7 +28,6 @@ export function Modal({
   background,
   borderColor,
   theme,
-  shadow,
 className,
   style,
   id,
@@ -43,7 +41,7 @@ className,
 }: ModalProps) {
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -75,7 +73,7 @@ className,
           </button>
         )}
       </div>
-    </MaybeShadow>
+    </>
   );
 }
 

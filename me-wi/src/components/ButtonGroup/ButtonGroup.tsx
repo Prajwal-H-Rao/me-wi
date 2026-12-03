@@ -1,7 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
 export interface ButtonGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
@@ -18,7 +17,6 @@ export function ButtonGroup({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -30,7 +28,7 @@ export function ButtonGroup({
   const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant, className, style }, { classPrefix: 'join', colorVar: '--me-wi-color' });
   // className consumed by resolveStyles
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         role="group"
@@ -41,6 +39,6 @@ export function ButtonGroup({
       >
         {children}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
   children?: ReactNode;
@@ -26,7 +25,6 @@ export function Toast({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -64,7 +62,7 @@ export function Toast({
 
   if (!open || dismissed) return null;
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -75,7 +73,6 @@ export function Toast({
           borderColor,
           '--me-wi-color': color,
           zIndex: 9999,
-          backdropFilter: 'blur(10px)',
           ...style,
         } as CSSProperties}
         {...rest}
@@ -85,6 +82,6 @@ export function Toast({
         ) : null}
         {children}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

@@ -13,4 +13,4 @@ export interface SwapProps extends Omit<BaseProps, 'variant'> {
     animation?: 'rotate' | 'flip' | 'none';
 }
 /** Swap two states. */
-export declare function Swap({ on, off, active, onChange, animation, size, color, foreground, background, borderColor, theme, shadow, className, style, id, }: SwapProps): import("react").JSX.Element;
+export declare function Swap({ on, off, active, onChange, animation, size, color, foreground, background, borderColor, theme, className, style, id, }: SwapProps): import("react").JSX.Element;

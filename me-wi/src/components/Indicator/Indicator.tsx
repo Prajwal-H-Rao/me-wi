@@ -1,7 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface IndicatorProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
   /** Indicator content. */
@@ -18,7 +17,6 @@ export function Indicator({
   size,
   color,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -28,11 +26,11 @@ export function Indicator({
   void size;
   void color;
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div id={id} data-theme={theme} className={cn('indicator', className)} style={style as CSSProperties} {...rest}>
         <span className={cn('indicator-item', `indicator-${position}`)}>{item}</span>
         {children}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

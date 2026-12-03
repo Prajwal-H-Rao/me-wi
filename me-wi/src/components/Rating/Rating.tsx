@@ -3,7 +3,6 @@ import type { BaseProps, ColorToken } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
 import { tokenToVar } from '../../lib/cssColor';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 const KNOWN_BG = new Set<ColorToken>([
   'primary', 'secondary', 'accent', 'tertiary', 'neutral', 'info', 'success', 'warning', 'error', 'base-content',
@@ -43,7 +42,6 @@ export function Rating({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -57,7 +55,7 @@ export function Rating({
   const bgColor = known ? undefined : tokenToVar(color);
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -105,6 +103,6 @@ export function Rating({
           );
         })}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

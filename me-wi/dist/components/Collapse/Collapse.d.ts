@@ -11,4 +11,4 @@ export interface CollapseProps extends Omit<BaseProps, 'variant'> {
     arrow?: boolean;
 }
 /** Collapse. */
-export declare function Collapse({ title, children, open, arrow, size, color, foreground, background, borderColor, theme, shadow, className, style, id, }: CollapseProps): import("react").JSX.Element;
+export declare function Collapse({ title, children, open, arrow, size, color, foreground, background, borderColor, theme, className, style, id, }: CollapseProps): import("react").JSX.Element;

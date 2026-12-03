@@ -2,7 +2,6 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { resolveStyles } from '../../lib/styles';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface BadgeProps
   extends Omit<HTMLAttributes<HTMLSpanElement>, 'color' | 'style' | 'className'>,
@@ -10,7 +9,7 @@ export interface BadgeProps
   children?: ReactNode;
 }
 
-/** Badge. Sizes `s/m/l`, custom sizes, colors, themes, shadow DOM. */
+/** Badge. Sizes `s/m/l`, custom sizes, colors, themes. */
 export function Badge({
   size,
   color,
@@ -18,7 +17,6 @@ export function Badge({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -32,10 +30,10 @@ export function Badge({
   );
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <span id={id} data-theme={theme} className={cn('badge', resolved.className)} style={resolved.style} {...rest}>
         {children}
       </span>
-    </MaybeShadow>
+    </>
   );
 }

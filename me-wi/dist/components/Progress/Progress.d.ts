@@ -7,4 +7,4 @@ export interface ProgressProps extends Omit<HTMLAttributes<HTMLProgressElement>,
     max?: number;
 }
 /** Progress bar. */
-export declare function Progress({ value, max, size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, ...rest }: ProgressProps): import("react").JSX.Element;
+export declare function Progress({ value, max, size, color, foreground, background, borderColor, theme, variant, className, style, id, ...rest }: ProgressProps): import("react").JSX.Element;

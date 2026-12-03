@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
 export interface DropdownProps extends Omit<BaseProps, 'variant'> {
@@ -33,14 +32,13 @@ export function Dropdown({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
 }: DropdownProps) {
   const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'dropdown', colorVar: '--me-wi-color' });
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <details
         id={id}
         data-theme={theme}
@@ -51,6 +49,6 @@ export function Dropdown({
         <summary className="dropdown-trigger" style={{ listStyle: 'none' }}>{trigger}</summary>
         <div className="dropdown-content" style={{ background }}>{children}</div>
       </details>
-    </MaybeShadow>
+    </>
   );
 }

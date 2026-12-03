@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { BaseProps, Size } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface BottomNavItem {
   /** Value. */
@@ -38,14 +37,13 @@ export function BottomNav({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
   mobileOnly,
 }: BottomNavProps) {
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <nav
         id={id}
         data-theme={theme}
@@ -66,6 +64,6 @@ export function BottomNav({
           </button>
         ))}
       </nav>
-    </MaybeShadow>
+    </>
   );
 }

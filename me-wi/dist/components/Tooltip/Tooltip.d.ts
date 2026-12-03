@@ -10,4 +10,4 @@ export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, 'colo
     children?: ReactNode;
 }
 /** Tooltip. */
-export declare function Tooltip({ content, position, open, size, color, theme, shadow, className, style, id, children, ...rest }: TooltipProps): import("react").JSX.Element;
+export declare function Tooltip({ content, position, open, size, color, theme, className, style, id, children, ...rest }: TooltipProps): import("react").JSX.Element;

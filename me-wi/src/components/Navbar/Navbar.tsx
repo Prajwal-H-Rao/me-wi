@@ -1,7 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface NavbarProps extends Omit<HTMLAttributes<HTMLElement>, 'color' | 'style' | 'className'>, BaseProps {
   /** Left slot. */
@@ -24,7 +23,6 @@ export function Navbar({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -48,7 +46,7 @@ export function Navbar({
   };
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <nav
         id={id}
         data-theme={theme}
@@ -61,7 +59,7 @@ export function Navbar({
         <div className="navbar-end">{end}</div>
         {children}
       </nav>
-    </MaybeShadow>
+    </>
   );
 }
 

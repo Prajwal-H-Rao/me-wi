@@ -2,7 +2,6 @@ import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { resolveStyles } from '../../lib/styles';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface LinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'color' | 'size' | 'style' | 'className'>,
@@ -20,7 +19,6 @@ export function Link({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -35,10 +33,10 @@ export function Link({
   );
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <a id={id} data-theme={theme} className={cn('link', hover && 'link-hover', resolved.className)} style={resolved.style} {...rest}>
         {children}
       </a>
-    </MaybeShadow>
+    </>
   );
 }

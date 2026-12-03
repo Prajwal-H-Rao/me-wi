@@ -1,7 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface RadialProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
   /** Percent 0-100. */
@@ -21,7 +20,6 @@ export function RadialProgress({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -43,11 +41,11 @@ export function RadialProgress({
   } as CSSProperties;
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div id={id} data-theme={theme} className={cn('radial-progress', className)} style={styles} role="progressbar" aria-valuenow={value} {...rest}>
         {children ?? `${Math.round(value)}%`}
       </div>
-    </MaybeShadow>
+    </>
   );
 }
 

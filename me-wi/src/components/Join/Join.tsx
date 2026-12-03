@@ -1,7 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
 export interface JoinProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
@@ -17,7 +16,6 @@ export function Join({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -29,7 +27,7 @@ export function Join({
   const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant, className, style }, { classPrefix: 'join', colorVar: '--me-wi-color' });
   // className consumed by resolveStyles
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -39,6 +37,6 @@ export function Join({
       >
         {children}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

@@ -14,4 +14,4 @@ export interface ChatBubbleProps extends Omit<HTMLAttributes<HTMLDivElement>, 'c
     color?: ColorToken;
 }
 /** Chat bubble. */
-export declare function ChatBubble({ side, author, avatar, time, size, color, theme, shadow, className, style, id, children, ...rest }: ChatBubbleProps): import("react").JSX.Element;
+export declare function ChatBubble({ side, author, avatar, time, size, color, theme, className, style, id, children, ...rest }: ChatBubbleProps): import("react").JSX.Element;

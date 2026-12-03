@@ -2,7 +2,6 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { resolveStyles } from '../../lib/styles';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color' | 'size' | 'style' | 'className' | 'variant'>,
@@ -18,7 +17,7 @@ export interface ButtonProps
   wide?: boolean;
 }
 
-/** Button. Sizes `s/m/l`, custom sizes, colors, themes, shadow DOM. */
+/** Button. Sizes `s/m/l`, custom sizes, colors, themes. */
 export function Button({
   size,
   color,
@@ -26,7 +25,6 @@ export function Button({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -45,7 +43,7 @@ export function Button({
   );
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <button
         id={id}
         type={type}
@@ -63,6 +61,6 @@ export function Button({
       >
         {children}
       </button>
-    </MaybeShadow>
+    </>
   );
 }

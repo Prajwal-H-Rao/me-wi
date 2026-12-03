@@ -15,4 +15,4 @@ export interface DropdownProps extends Omit<BaseProps, 'variant'> {
     hover?: boolean;
 }
 /** Dropdown. */
-export declare function Dropdown({ trigger, children, open, position, align, hover, size, color, foreground, background, borderColor, theme, shadow, className, style, id, }: DropdownProps): import("react").JSX.Element;
+export declare function Dropdown({ trigger, children, open, position, align, hover, size, color, foreground, background, borderColor, theme, className, style, id, }: DropdownProps): import("react").JSX.Element;

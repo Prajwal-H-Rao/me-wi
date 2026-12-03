@@ -5,4 +5,4 @@ export interface LoadingProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'col
     kind?: 'spinner' | 'dots' | 'ring' | 'ball' | 'bars' | 'infinity';
 }
 /** Loading. */
-export declare function Loading({ size, color, foreground, theme, shadow, className, style, id, kind, ...rest }: LoadingProps): import("react").JSX.Element;
+export declare function Loading({ size, color, foreground, theme, className, style, id, kind, ...rest }: LoadingProps): import("react").JSX.Element;

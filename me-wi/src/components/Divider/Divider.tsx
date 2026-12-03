@@ -1,7 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { tokenToVar } from '../../lib/cssColor';
 
 export interface DividerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
@@ -20,7 +19,6 @@ export function Divider({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -34,7 +32,7 @@ export function Divider({
   void variant;
   void background;
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         role="separator"
@@ -51,6 +49,6 @@ export function Divider({
       >
         {children}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

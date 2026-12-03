@@ -15,4 +15,4 @@ export interface BreadcrumbsProps extends Omit<BaseProps, 'variant'> {
     separator?: ReactNode;
 }
 /** Breadcrumbs. */
-export declare function Breadcrumbs({ items, separator, size, color, foreground, background, borderColor, theme, shadow, className, style, id, }: BreadcrumbsProps): import("react").JSX.Element;
+export declare function Breadcrumbs({ items, separator, size, color, foreground, background, borderColor, theme, className, style, id, }: BreadcrumbsProps): import("react").JSX.Element;

@@ -13,4 +13,4 @@ export interface CarouselProps extends Omit<HTMLAttributes<HTMLDivElement>, 'col
     vertical?: boolean;
 }
 /** Carousel. No auto motion. */
-export declare function Carousel({ snap, vertical, size, color, foreground, background, borderColor, theme, shadow, className, style, id, children, ...rest }: CarouselProps): import("react").JSX.Element;
+export declare function Carousel({ snap, vertical, size, color, foreground, background, borderColor, theme, className, style, id, children, ...rest }: CarouselProps): import("react").JSX.Element;

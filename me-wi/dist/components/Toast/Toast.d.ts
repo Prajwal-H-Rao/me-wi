@@ -14,4 +14,4 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color'
     onClose?: () => void;
 }
 /** Toast container. Put `Alert` inside. */
-export declare function Toast({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, vertical, horizontal, open, duration, onClose, children, ...rest }: ToastProps): import("react").JSX.Element | null;
+export declare function Toast({ size, color, foreground, background, borderColor, theme, variant, className, style, id, vertical, horizontal, open, duration, onClose, children, ...rest }: ToastProps): import("react").JSX.Element | null;

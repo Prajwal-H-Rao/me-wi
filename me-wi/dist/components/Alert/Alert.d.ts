@@ -5,5 +5,5 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color'
     /** ARIA role. */
     role?: string;
 }
-/** Alert. Colors, sizes, themes, shadow DOM. */
-export declare function Alert({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, role, children, ...rest }: AlertProps): import("react").JSX.Element;
+/** Alert. Colors, sizes, themes. */
+export declare function Alert({ size, color, foreground, background, borderColor, theme, variant, className, style, id, role, children, ...rest }: AlertProps): import("react").JSX.Element;

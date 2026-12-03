@@ -15,7 +15,7 @@ export interface ThemeControllerProps extends Omit<BaseProps, 'theme'> {
   label?: string;
 }
 
-/** Theme controller. Toggle between two themes. Shadow-DOM safe. */
+/** Theme controller. Toggle between two themes. */
 export function ThemeController({
   theme,
   offTheme = 'me-wi-light',
@@ -27,7 +27,6 @@ export function ThemeController({
   foreground,
   background,
   borderColor,
-  shadow,
   variant,
   className,
   style,
@@ -43,7 +42,6 @@ export function ThemeController({
       background={background}
       borderColor={borderColor}
       theme={theme}
-      shadow={shadow}
       variant={variant}
       className={className}
       style={style}

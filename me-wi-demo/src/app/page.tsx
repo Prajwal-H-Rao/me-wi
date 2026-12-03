@@ -123,7 +123,7 @@ export default function DemoPage() {
         <header className="text-center">
           <h1 className="me-wi-display text-4xl mb-4">me-wi Component Library</h1>
           <p className="text-base-content/70 max-w-2xl mx-auto">
-            Interactive demo of all components with size, color, variant, theme, and shadow DOM variations.
+            Interactive demo of all components with size, color, variant, and theme variations.
           </p>
         </header>
 
@@ -174,16 +174,6 @@ export default function DemoPage() {
               ))}
             </div>
 
-            <h3 className="font-medium mb-4">Shadow DOM</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {themes.map((t) => (
-                <ThemeWrapper key={t} theme="me-wi-light">
-                  <Button shadow theme={t} color="tertiary">
-                    shadow:{t}
-                  </Button>
-                </ThemeWrapper>
-              ))}
-            </div>
           </div>
         </Section>
 
@@ -329,7 +319,7 @@ export default function DemoPage() {
             <h3 className="font-medium mb-4">Hero</h3>
             <Hero
               title="Build Better UIs Faster"
-              subtitle="A reusable React component library with daisyUI, themes, and Shadow DOM support."
+              subtitle="A reusable React component library with daisyUI and themes."
               actions={
                 <div className="flex gap-2">
                   <Button color="primary">Get Started</Button>
@@ -354,7 +344,7 @@ export default function DemoPage() {
                 </div>
               }
             >
-              <p>This is a modal dialog. It renders in a shadow DOM when shadow prop is used.</p>
+              <p>This is a modal dialog.</p>
             </Modal>
 
             <h3 className="font-medium mb-4">Drawer</h3>

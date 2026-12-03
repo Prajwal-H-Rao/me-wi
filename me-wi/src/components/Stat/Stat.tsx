@@ -1,7 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
 export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className' | 'title'>, BaseProps {
@@ -31,7 +30,6 @@ export function Stat({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -40,7 +38,7 @@ export function Stat({
 }: StatProps) {
   const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'stats', colorVar: '--me-wi-color' });
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -56,6 +54,6 @@ export function Stat({
           {children}
         </div>
       </div>
-    </MaybeShadow>
+    </>
   );
 }

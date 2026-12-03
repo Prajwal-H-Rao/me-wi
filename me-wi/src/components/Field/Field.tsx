@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface FieldProps extends Omit<BaseProps, 'variant'> {
   /** Label. */
@@ -25,7 +24,6 @@ export function Field({
   size,
   color,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -34,7 +32,7 @@ export function Field({
   void size;
   void color;
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div data-theme={theme} className={cn('fieldset', 'me-wi-field', className)} style={style}>
         {label ? (
           <label className="fieldset-legend" htmlFor={id}>
@@ -49,6 +47,6 @@ export function Field({
           <p className="me-wi-field-helper">{helper}</p>
         ) : null}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

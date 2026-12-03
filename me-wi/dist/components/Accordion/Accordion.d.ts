@@ -15,4 +15,4 @@ export interface AccordionProps extends Omit<BaseProps, 'variant'> {
     name?: string;
 }
 /** Accordion. */
-export declare function Accordion({ items, name, size, color, foreground, background, borderColor, theme, shadow, className, style, id, }: AccordionProps): import("react").JSX.Element;
+export declare function Accordion({ items, name, size, color, foreground, background, borderColor, theme, className, style, id, }: AccordionProps): import("react").JSX.Element;

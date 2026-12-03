@@ -3,8 +3,6 @@ export { cn } from './lib/cn';
 export { resolveSize, sizeClass } from './lib/size';
 export { resolveColor } from './lib/color';
 export { resolveStyles } from './lib/styles';
-export { ShadowRoot } from './shadow/ShadowRoot';
-export { MaybeShadow } from './shadow/MaybeShadow';
 export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
 export { ButtonGroup } from './components/ButtonGroup';

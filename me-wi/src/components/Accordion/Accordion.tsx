@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
 export interface AccordionItem {
@@ -30,14 +29,13 @@ export function Accordion({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
 }: AccordionProps) {
   const resolved = resolveStyles({ size, color, foreground, background, borderColor, variant: undefined, className: undefined, style }, { classPrefix: 'accordion', colorVar: '--me-wi-color' });
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div id={id} data-theme={theme} className={cn('me-wi-accordion', resolved.className, className)} style={resolved.style}>
         {items.map((item, i) => (
           <details key={i} className="collapse collapse-arrow join-item" open={item.open} name={name}>
@@ -46,6 +44,6 @@ export function Accordion({
           </details>
         ))}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

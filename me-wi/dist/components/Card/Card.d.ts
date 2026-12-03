@@ -14,4 +14,4 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' 
     image?: ReactNode;
 }
 /** Card. No icon tiles. No hover lift. No glassmorphism. */
-export declare function Card({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, bordered, shadowed, title, actions, image, children, ...rest }: CardProps): import("react").JSX.Element;
+export declare function Card({ size, color, foreground, background, borderColor, theme, variant, className, style, id, bordered, shadowed, title, actions, image, children, ...rest }: CardProps): import("react").JSX.Element;

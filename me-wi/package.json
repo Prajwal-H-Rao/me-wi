@@ -25,13 +25,12 @@
     "README.md"
   ],
   "scripts": {
-    "build": "npm run build:css && npm run emit-css && npm run build:js",
+    "build": "npm run build:css && npm run build:js",
     "build:js": "vite build",
     "build:css": "tailwindcss -i src/me-wi.css -o dist/style.css --minify",
     "dev": "vite build --watch",
     "typecheck": "tsc --noEmit",
     "prepack": "npm run build",
-    "emit-css": "node scripts/emit-css-module.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "prepublishOnly": "npm run typecheck && npm run test && npm run build"

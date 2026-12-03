@@ -6,4 +6,4 @@ export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color' 
     onRemove?: () => void;
 }
 /** Tag. */
-export declare function Tag({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, onRemove, children, ...rest }: TagProps): import("react").JSX.Element;
+export declare function Tag({ size, color, foreground, background, borderColor, theme, variant, className, style, id, onRemove, children, ...rest }: TagProps): import("react").JSX.Element;

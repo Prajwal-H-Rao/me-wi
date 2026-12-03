@@ -17,4 +17,4 @@ export interface RatingProps extends Omit<BaseProps, 'variant'> {
     clearable?: boolean;
 }
 /** Rating. Accessible radio group. Refined masks. */
-export declare function Rating({ value, max, onChange, half, mask, readOnly, clearable, size, color, foreground, background, borderColor, theme, shadow, className, style, id, }: RatingProps): import("react").JSX.Element;
+export declare function Rating({ value, max, onChange, half, mask, readOnly, clearable, size, color, foreground, background, borderColor, theme, className, style, id, }: RatingProps): import("react").JSX.Element;

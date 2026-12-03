@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { resolveStyles } from '../../lib/styles';
 
 export interface DrawerProps extends BaseProps {
@@ -26,7 +25,6 @@ export function Drawer({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   open = false,
@@ -42,7 +40,7 @@ export function Drawer({
   );
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         data-theme={theme}
         className={cn(
@@ -67,6 +65,6 @@ export function Drawer({
           </div>
         ) : null}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

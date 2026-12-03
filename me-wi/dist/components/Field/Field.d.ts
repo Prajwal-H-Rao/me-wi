@@ -13,4 +13,4 @@ export interface FieldProps extends Omit<BaseProps, 'variant'> {
     children?: ReactNode;
 }
 /** Field. Label + control + helper + error. */
-export declare function Field({ label, helper, error, required, size, color, theme, shadow, className, style, id, children, }: FieldProps): import("react").JSX.Element;
+export declare function Field({ label, helper, error, required, size, color, theme, className, style, id, children, }: FieldProps): import("react").JSX.Element;

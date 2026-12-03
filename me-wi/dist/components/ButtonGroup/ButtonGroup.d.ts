@@ -6,4 +6,4 @@ export interface ButtonGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, '
     orientation?: 'horizontal' | 'vertical';
 }
 /** Group buttons. */
-export declare function ButtonGroup({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, orientation, children, ...rest }: ButtonGroupProps): import("react").JSX.Element;
+export declare function ButtonGroup({ size, color, foreground, background, borderColor, theme, variant, className, style, id, orientation, children, ...rest }: ButtonGroupProps): import("react").JSX.Element;

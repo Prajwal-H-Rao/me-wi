@@ -31,4 +31,4 @@ export interface TabsProps extends Omit<BaseProps, 'variant'> {
     size?: Size;
 }
 /** Tabs. Responsive mobile + desktop variants. */
-export declare function Tabs({ items, value, onChange, size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, tabsVariant, showPanel, mobile, desktop, }: TabsProps): import("react").JSX.Element;
+export declare function Tabs({ items, value, onChange, size, color, foreground, background, borderColor, theme, variant, className, style, id, tabsVariant, showPanel, mobile, desktop, }: TabsProps): import("react").JSX.Element;

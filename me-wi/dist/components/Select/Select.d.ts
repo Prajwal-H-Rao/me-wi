@@ -11,4 +11,4 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
     children?: ReactNode;
 }
 /** Select. */
-export declare function Select({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, options, children, ...rest }: SelectProps): import("react").JSX.Element;
+export declare function Select({ size, color, foreground, background, borderColor, theme, variant, className, style, id, options, children, ...rest }: SelectProps): import("react").JSX.Element;

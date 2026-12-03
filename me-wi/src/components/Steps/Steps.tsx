@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { BaseProps, ColorToken } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 import { tokenToVar } from '../../lib/cssColor';
 
 const KNOWN_STEP_TOKENS = new Set<ColorToken>([
@@ -35,7 +34,6 @@ export function Steps({
   background,
   borderColor,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -44,7 +42,7 @@ export function Steps({
   const stepColorClass = isKnown ? `step-${color}` : '';
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <ul
         id={id}
         data-theme={theme}
@@ -61,6 +59,6 @@ export function Steps({
           </li>
         ))}
       </ul>
-    </MaybeShadow>
+    </>
   );
 }

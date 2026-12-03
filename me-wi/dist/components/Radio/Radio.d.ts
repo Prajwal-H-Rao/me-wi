@@ -4,4 +4,4 @@ export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
     label?: string;
 }
 /** Radio. */
-export declare function Radio({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, label, ...rest }: RadioProps): import("react").JSX.Element;
+export declare function Radio({ size, color, foreground, background, borderColor, theme, variant, className, style, id, label, ...rest }: RadioProps): import("react").JSX.Element;

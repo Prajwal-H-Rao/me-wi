@@ -2,7 +2,6 @@ import type { CSSProperties, HTMLAttributes } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface LoadingProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color' | 'style' | 'className'>, BaseProps {
   /** Style. */
@@ -15,7 +14,6 @@ export function Loading({
   color,
   foreground,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -24,7 +22,7 @@ export function Loading({
 }: LoadingProps) {
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <span
         id={id}
         data-theme={theme}
@@ -34,7 +32,7 @@ export function Loading({
         aria-label="Loading"
         {...rest}
       />
-    </MaybeShadow>
+    </>
   );
 }
 

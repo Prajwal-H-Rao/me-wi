@@ -3,7 +3,6 @@ import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
 import { resolveStyles } from '../../lib/styles';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface MenuProps extends Omit<HTMLAttributes<HTMLUListElement>, 'color' | 'style' | 'className' | 'title'>, BaseProps {
   children?: ReactNode;
@@ -23,7 +22,6 @@ export function Menu({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -36,7 +34,7 @@ export function Menu({
 }: MenuProps) {
   void variant;
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <ul
         id={id}
         data-theme={theme}
@@ -54,7 +52,7 @@ export function Menu({
         {title ? <li className="menu-title">{title}</li> : null}
         {children}
       </ul>
-    </MaybeShadow>
+    </>
   );
 }
 
@@ -75,7 +73,6 @@ export function MenuItem({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -88,7 +85,7 @@ export function MenuItem({
     { classPrefix: 'menu', colorVar: '--me-wi-color' },
   );
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <li
         id={id}
         data-theme={theme}
@@ -98,6 +95,6 @@ export function MenuItem({
       >
         {children}
       </li>
-    </MaybeShadow>
+    </>
   );
 }

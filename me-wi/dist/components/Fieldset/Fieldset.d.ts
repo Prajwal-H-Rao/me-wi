@@ -6,4 +6,4 @@ export interface FieldsetProps extends Omit<FieldsetHTMLAttributes<HTMLFieldSetE
     children?: ReactNode;
 }
 /** Fieldset. */
-export declare function Fieldset({ legend, size, color, theme, shadow, className, style, id, children, ...rest }: FieldsetProps): import("react").JSX.Element;
+export declare function Fieldset({ legend, size, color, theme, className, style, id, children, ...rest }: FieldsetProps): import("react").JSX.Element;

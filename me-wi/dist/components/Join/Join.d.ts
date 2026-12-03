@@ -5,4 +5,4 @@ export interface JoinProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' 
     orientation?: 'horizontal' | 'vertical';
 }
 /** Join. Group inputs and buttons. */
-export declare function Join({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, orientation, children, ...rest }: JoinProps): import("react").JSX.Element;
+export declare function Join({ size, color, foreground, background, borderColor, theme, variant, className, style, id, orientation, children, ...rest }: JoinProps): import("react").JSX.Element;

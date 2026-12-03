@@ -2,7 +2,6 @@ import type { InputHTMLAttributes } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { resolveStyles } from '../../lib/styles';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface ToggleProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'color' | 'size' | 'style' | 'className' | 'type'>,
@@ -18,7 +17,6 @@ export function Toggle({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -32,13 +30,13 @@ export function Toggle({
   );
 
   const input = <input id={id} type="checkbox" role="switch" data-theme={theme} className={cn('toggle', resolved.className)} style={resolved.style} {...rest} />;
-  if (!label) return <MaybeShadow shadow={shadow} theme={theme}>{input}</MaybeShadow>;
+  if (!label) return <>{input}</>;
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <label className="me-wi-check-label">
         {input}
         {label}
       </label>
-    </MaybeShadow>
+    </>
   );
 }

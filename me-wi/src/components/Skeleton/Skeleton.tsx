@@ -1,7 +1,6 @@
 import type { CSSProperties, HTMLAttributes } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface SkeletonProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
   /** Width. */
@@ -18,7 +17,6 @@ export function Skeleton({
   color,
   background,
   theme,
-  shadow,
   className,
   style,
   id,
@@ -29,7 +27,7 @@ export function Skeleton({
 }: SkeletonProps) {
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -38,6 +36,6 @@ export function Skeleton({
         aria-hidden="true"
         {...rest}
       />
-    </MaybeShadow>
+    </>
   );
 }

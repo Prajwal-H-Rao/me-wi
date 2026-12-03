@@ -4,4 +4,4 @@ export interface LabelProps extends Omit<LabelHTMLAttributes<HTMLLabelElement>, 
     children?: ReactNode;
 }
 /** Label. */
-export declare function Label({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, children, ...rest }: LabelProps): import("react").JSX.Element;
+export declare function Label({ size, color, foreground, background, borderColor, theme, variant, className, style, id, children, ...rest }: LabelProps): import("react").JSX.Element;

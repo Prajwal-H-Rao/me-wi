@@ -4,4 +4,4 @@ export interface AvatarGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, '
     children?: ReactNode;
 }
 /** Avatar group. */
-export declare function AvatarGroup({ size, color, theme, shadow, className, style, id, children, ...rest }: AvatarGroupProps): import("react").JSX.Element;
+export declare function AvatarGroup({ size, color, theme, className, style, id, children, ...rest }: AvatarGroupProps): import("react").JSX.Element;

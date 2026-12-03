@@ -10,7 +10,7 @@ export interface MenuProps extends Omit<HTMLAttributes<HTMLUListElement>, 'color
     title?: ReactNode;
 }
 /** Menu list. */
-export declare function Menu({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, orientation, mobileOrientation, title, children, ...rest }: MenuProps): import("react").JSX.Element;
+export declare function Menu({ size, color, foreground, background, borderColor, theme, variant, className, style, id, orientation, mobileOrientation, title, children, ...rest }: MenuProps): import("react").JSX.Element;
 export interface MenuItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'color' | 'style' | 'className'>, BaseProps {
     /** Active state. */
     active?: boolean;
@@ -18,4 +18,4 @@ export interface MenuItemProps extends Omit<HTMLAttributes<HTMLLIElement>, 'colo
     disabled?: boolean;
 }
 /** Menu item. */
-export declare function MenuItem({ active, disabled, size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, children, ...rest }: MenuItemProps): import("react").JSX.Element;
+export declare function MenuItem({ active, disabled, size, color, foreground, background, borderColor, theme, variant, className, style, id, children, ...rest }: MenuItemProps): import("react").JSX.Element;

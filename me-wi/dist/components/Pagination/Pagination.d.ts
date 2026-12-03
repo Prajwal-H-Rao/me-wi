@@ -10,4 +10,4 @@ export interface PaginationProps extends Omit<BaseProps, 'variant'> {
     siblings?: number;
 }
 /** Pagination. */
-export declare function Pagination({ page, total, onChange, siblings, size, color, theme, shadow, className, id, }: PaginationProps): import("react").JSX.Element;
+export declare function Pagination({ page, total, onChange, siblings, size, color, theme, className, id, }: PaginationProps): import("react").JSX.Element;

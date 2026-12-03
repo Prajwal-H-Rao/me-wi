@@ -51,8 +51,6 @@ export interface BaseProps {
   borderColor?: string;
   /** Theme name. Sets `data-theme` on this component. */
   theme?: ThemeName;
-  /** Render inside a shadow root. Styles are injected. Theme is independent. */
-  shadow?: boolean;
   /** Style variant. */
   variant?: Variant;
   /** Extra class names. */

@@ -13,4 +13,4 @@ export interface NavbarProps extends Omit<HTMLAttributes<HTMLElement>, 'color' |
     responsive?: boolean;
 }
 /** Navbar. No glassmorphism. Responsive slots. */
-export declare function Navbar({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, start, center, end, sticky, responsive, children, ...rest }: NavbarProps): import("react").JSX.Element;
+export declare function Navbar({ size, color, foreground, background, borderColor, theme, variant, className, style, id, start, center, end, sticky, responsive, children, ...rest }: NavbarProps): import("react").JSX.Element;

@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { BaseProps, Size } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export type TabsVariant = 'border' | 'lift' | 'box' | 'flat';
 
@@ -48,7 +47,6 @@ export function Tabs({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -99,7 +97,7 @@ export function Tabs({
   );
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -110,6 +108,6 @@ export function Tabs({
         {mobile === 'bottom' ? bottomNav : null}
         {showPanel && activeItem?.content ? <div role="tabpanel" className="me-wi-tab-panel">{activeItem.content}</div> : null}
       </div>
-    </MaybeShadow>
+    </>
   );
 }

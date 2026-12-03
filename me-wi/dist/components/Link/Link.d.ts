@@ -6,4 +6,4 @@ export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
     hover?: boolean;
 }
 /** Link. No gradient. */
-export declare function Link({ size, color, foreground, background, borderColor, theme, shadow, variant, className, style, id, hover, children, ...rest }: LinkProps): import("react").JSX.Element;
+export declare function Link({ size, color, foreground, background, borderColor, theme, variant, className, style, id, hover, children, ...rest }: LinkProps): import("react").JSX.Element;

@@ -2,7 +2,6 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 import { cn } from '../../lib/cn';
 import { sizeClass } from '../../lib/size';
-import { MaybeShadow } from '../../shadow/MaybeShadow';
 
 export interface AvatarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'style' | 'className'>, BaseProps {
   /** Image src. */
@@ -29,7 +28,6 @@ export function Avatar({
   background,
   borderColor,
   theme,
-  shadow,
   variant,
   className,
   style,
@@ -42,7 +40,7 @@ export function Avatar({
 }: AvatarProps) {
 
   return (
-    <MaybeShadow shadow={shadow} theme={theme}>
+    <>
       <div
         id={id}
         data-theme={theme}
@@ -66,7 +64,7 @@ export function Avatar({
           {src ? <img src={src} alt={alt} /> : <span>{children}</span>}
         </div>
       </div>
-    </MaybeShadow>
+    </>
   );
 }
 
