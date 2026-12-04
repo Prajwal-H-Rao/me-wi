@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           Skip to content
         </Link>
         {children}
+        <Analytics />
       </body>
     </html>
   );
