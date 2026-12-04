@@ -21,13 +21,11 @@ import {
   socials,
   tickerSkills,
 } from "@/data/portfolio";
-import { ScrollSLine } from "./ScrollSLine";
-import styles from "./ScrollSLine.module.css";
+import styles from "./PortfolioPage.module.css";
 
 export function PortfolioPage() {
   return (
-    <div className={styles.page}>
-      <ScrollSLine />
+    <div>
       <SiteNavigation links={navigation} />
       <main id="main-content">
         <div className={`${styles.sectionBand} ${styles.greenBand}`}>
