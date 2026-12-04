@@ -7,6 +7,7 @@ import { SiteNavigation } from "@/components/navigation/SiteNavigation";
 import { LazyProjectExplorer } from "@/components/projects/LazyProjectExplorer";
 import { SkillTicker } from "@/components/skills/SkillTicker";
 import { SkillsSection } from "@/components/skills/SkillsSection";
+import { ScrollProgress } from "@/components/portfolio/ScrollProgress";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -27,6 +28,7 @@ export function PortfolioPage() {
   return (
     <div>
       <SiteNavigation links={navigation} />
+      <ScrollProgress />
       <main id="main-content">
         <div className={`${styles.sectionBand} ${styles.greenBand}`}>
           <HeroSection />

@@ -20,6 +20,23 @@
   margin-bottom: 0;
 }
 
+.resumeDownload {
+  display: inline-flex;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--signal);
+  border-radius: var(--radius-field);
+  background: var(--signal);
+  color: var(--color-primary-content);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.resumeDownload:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
 @media (max-width: 760px) {
   .about {
     grid-template-columns: 1fr;
